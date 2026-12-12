@@ -1,0 +1,22 @@
+<%- include('partials/head') %>
+<section class="card">
+  <h1>About <%= settings.app_name %></h1>
+  <p>This application supports orientation, ongoing education and annual competence assessment of pharmacy staff at <%= settings.facility_name %>. Each module follows one chapter of the ASHP reference <em>Competence Assessment Tools for Health-System Pharmacies</em> and contains:</p>
+  <ul>
+    <li><strong>Reading material as slides</strong>, built from the chapter learning objectives and study guide, with the full study-guide text in the slide notes.</li>
+    <li><strong>A quiz</strong> built from the chapter’s written test and answer key. Multiple-choice, true/false and single-value calculation questions are scored automatically (calculations are accepted within ±2%). Short-answer questions are shown with the model answer for self-review and are not scored. Questions the book marks as facility-specific are left out.</li>
+    <li><strong>A competence checklist</strong> (“Knowledge and Skills”) that a supervisor or administrator certifies after direct observation.</li>
+  </ul>
+  <h2>Scoring</h2>
+  <ul>
+    <li>Module score = correct scored answers ÷ scored questions × 100.</li>
+    <li>A module is passed when the score reaches the pass mark (currently <strong><%= settings.pass_mark %>%</strong>; administrators can change it globally or per module).</li>
+    <li>Your result for a module is your best attempt. Every attempt is kept in your history.</li>
+    <li>Overall score = average of your best scores across the modules you have attempted. Completion = modules passed ÷ modules with a quiz.</li>
+  </ul>
+  <p class="muted">Items marked <mark class="local">local policy</mark> are facility-specific in the source; follow the current policies and procedures of your department.</p>
+  <h2>Credits</h2>
+  <p><strong><%= credit.name %></strong><br><%= credit.qualifications %><br><%= credit.position %></p>
+  <p><strong><%= credit.brand %></strong></p>
+</section>
+<%- include('partials/foot') %>

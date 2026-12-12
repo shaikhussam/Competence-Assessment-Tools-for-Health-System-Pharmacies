@@ -1,0 +1,14 @@
+<%- include('../partials/head') %>
+<h1>Settings</h1>
+<form method="post" action="/admin/settings" class="card stack narrow-form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label>Application name<input name="app_name" value="<%= settings.app_name %>"></label>
+  <label>Facility name <span class="muted small">(replaces “insert name of facility” in the source text)</span><input name="facility_name" value="<%= settings.facility_name %>"></label>
+  <label>Pass mark (%)<input type="number" name="pass_mark" min="0" max="100" value="<%= settings.pass_mark %>"></label>
+  <label>Scored questions per quiz <span class="muted small">(0 = all questions in the module)</span><input type="number" name="questions_per_quiz" min="0" max="200" value="<%= settings.questions_per_quiz %>"></label>
+  <label>Maximum attempts per module <span class="muted small">(0 = unlimited)</span><input type="number" name="max_attempts" min="0" max="50" value="<%= settings.max_attempts %>"></label>
+  <label class="check"><input type="checkbox" name="shuffle_questions" value="1" <%= settings.shuffle_questions === '1' ? 'checked' : '' %>> Shuffle question order (case-study groups stay together)</label>
+  <label class="check"><input type="checkbox" name="show_answers" value="1" <%= settings.show_answers === '1' ? 'checked' : '' %>> Show correct answers and explanations to staff after they submit</label>
+  <button class="btn primary">Save settings</button>
+</form>
+<%- include('../partials/foot') %>

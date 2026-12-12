@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> · <%= settings.app_name %></title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="deck-page">
+<div class="deck-bar">
+  <a href="/modules/<%= m.id %>" class="btn small">← Back to module</a>
+  <div class="deck-title">Ch <%= m.chapter %> · <%= m.title %></div>
+  <div class="deck-tools">
+    <button class="btn small" id="notesBtn" aria-pressed="false" title="Show full study-guide text (N)">Notes</button>
+    <button class="btn small" id="fsBtn" title="Full screen (F)">Full screen</button>
+  </div>
+</div>
+<div class="deck" id="deck" data-module="<%= m.id %>" data-start="<%= start %>" data-csrf="<%= csrf %>">
+  <% m.slides.forEach(function(s, i) { %>
+  <section class="slide kind-<%= s.kind %>" data-i="<%= i %>" <%= i === start ? '' : 'hidden' %>>
+    <div class="slide-inner">
+    <% if (s.kind === 'title') { %>
+      <div class="slide-cover">
+        <div class="cover-kicker"><%= m.section %> · Chapter <%= m.chapter %></div>
+        <h1><%= s.title %></h1>
+        <p class="cover-sub">Competence training for pharmacy staff · <%= settings.facility_name %></p>
+        <p class="cover-credit"><%= credit.brand %></p>
+      </div>
+    <% } else if (s.kind === 'objectives') { %>
+      <h2><%= s.title %></h2>
+      <ol class="slide-list"><% s.bullets.forEach(function(b) { %><li><%- rich(b) %></li><% }) %></ol>
+    <% } else { %>
+      <h2><%= s.title %></h2>
+      <ul class="slide-list">
+        <% (s.items || []).forEach(function(it) { %>
+          <li class="lvl<%= it.level %><%= it.h ? ' sub-h' : '' %>"><%- rich(it.text) %></li>
+        <% }) %>
+      </ul>
+      <% if (s.kind === 'checklist') { %><p class="slide-hint">Your supervisor will certify these items by direct observation.</p><% } %>
+    <% } %>
+    </div>
+    <% if (s.notes) { %><aside class="slide-notes" hidden><h3>Study-guide text</h3><div><%- rich(s.notes) %></div></aside><% } %>
+    <div class="slide-foot"><span><%= credit.brand %></span><span><%= i + 1 %> / <%= m.slides.length %></span></div>
+  </section>
+  <% }) %>
+  <section class="slide kind-end" data-i="<%= m.slides.length %>" hidden>
+    <div class="slide-inner slide-cover">
+      <h1>End of presentation</h1>
+      <p class="cover-sub">You have reviewed all <%= m.slides.length %> slides for this module.</p>
+      <p><a class="btn accent" href="/modules/<%= m.id %>/quiz">Take the quiz</a> <a class="btn" href="/modules/<%= m.id %>">Back to module</a></p>
+      <p class="cover-credit"><%= credit.brand %><br><span style="font-weight:400"><%= credit.name %> — <%= credit.qualifications %> · <%= credit.position %></span></p>
+    </div>
+  </section>
+</div>
+<div class="deck-nav">
+  <button class="btn" id="prevBtn" aria-label="Previous slide">‹ Prev</button>
+  <div class="bar deck-progress"><i id="progressBar"></i></div>
+  <span id="counter" class="muted"></span>
+  <button class="btn primary" id="nextBtn" aria-label="Next slide">Next ›</button>
+</div>
+<script src="/js/slides.js"></script>
+</body>
+</html>

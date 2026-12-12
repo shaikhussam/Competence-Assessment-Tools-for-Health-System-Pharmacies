@@ -1,0 +1,42 @@
+<%- include('../partials/head') %>
+<h1>Admin dashboard</h1>
+<div class="stats">
+  <div class="stat"><span class="num"><%= staff %></span><span>Active staff</span></div>
+  <div class="stat"><span class="num"><%= modCount %></span><span>Active modules</span></div>
+  <div class="stat"><span class="num"><%= qcount %></span><span>Active questions</span></div>
+  <div class="stat"><span class="num"><%= totals.attempts %></span><span>Quiz attempts</span></div>
+  <div class="stat"><span class="num"><%= fmtPct(totals.avg) %></span><span>Average score</span></div>
+  <div class="stat"><span class="num"><%= totals.attempts ? Math.round((totals.passed || 0) / totals.attempts * 100) + '%' : '—' %></span><span>Attempt pass rate</span></div>
+</div>
+<div class="two-col">
+  <section class="card">
+    <h2>Module performance</h2>
+    <table class="table compact">
+      <thead><tr><th>Ch</th><th>Module</th><th>Staff passed</th><th>Attempts</th><th>Avg</th></tr></thead>
+      <tbody>
+      <% perModule.forEach(function(m) { %>
+        <tr><td><%= m.chapter %></td><td><a href="/admin/modules/<%= m.id %>/questions"><%= m.title %></a></td>
+          <td><% if (m.graded) { %><%= m.passers %>/<%= staff %>
+            <div class="bar small"><i style="width:<%= staff ? Math.round(m.passers / staff * 100) : 0 %>%"></i></div><% } else { %><span class="muted">Reading only</span><% } %></td>
+          <td><%= m.attempts %></td><td><%= fmtPct(m.avg) %></td></tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h2>Recent attempts</h2>
+    <% if (!recent.length) { %><p class="muted">No attempts yet. Add staff under <a href="/admin/users">Users</a>.</p><% } else { %>
+    <table class="table compact">
+      <thead><tr><th>When</th><th>Staff</th><th>Module</th><th>Score</th></tr></thead>
+      <tbody>
+      <% recent.forEach(function(a) { %>
+        <tr><td><%= fmtDate(a.submitted_at) %></td><td><a href="/admin/users/<%= a.user_id %>"><%= a.name %></a></td><td><%= a.title %></td>
+          <td><a href="/attempts/<%= a.id %>"><span class="pill <%= a.passed ? 'passed' : 'failed' %>"><%= fmtPct(a.score) %></span></a></td></tr>
+      <% }) %>
+      </tbody>
+    </table>
+    <% } %>
+    <p><a class="btn" href="/admin/reports">Open full report</a> <a class="btn" href="/admin/reports.csv">Download CSV</a></p>
+  </section>
+</div>
+<%- include('../partials/foot') %>

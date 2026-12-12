@@ -1,0 +1,36 @@
+<%- include('partials/head') %>
+<p class="crumbs"><% if (user.role === 'admin' && a.user_id !== user.id) { %><a href="/admin/users/<%= a.user_id %>"><%= a.user_name %></a><% } else { %><a href="/dashboard">My learning</a><% } %> › <a href="/modules/<%= m.id %>"><%= m.title %></a> › Result</p>
+<div class="result-head <%= a.passed ? 'pass' : 'fail' %>">
+  <div class="score-ring" style="--p:<%= a.score %>"><span><%= fmtPct(a.score) %></span></div>
+  <div>
+    <h1><%= a.passed ? 'Passed' : 'Not passed yet' %></h1>
+    <p><%= a.correct %> of <%= a.total %> scored questions correct · pass mark <%= a.pass_mark %>% · <%= fmtDate(a.submitted_at) %><% if (a.user_id !== user.id) { %> · <%= a.user_name %><% } %></p>
+    <p><a class="btn" href="/modules/<%= m.id %>">Back to module</a> <% if (!a.passed && a.user_id === user.id) { %><a class="btn primary" href="/modules/<%= m.id %>/slides">Review slides</a> <a class="btn accent" href="/modules/<%= m.id %>/quiz">Try again</a><% } %></p>
+  </div>
+</div>
+<% if (showAnswers) { %>
+<h2>Answer review</h2>
+<% let lastCtx = null; let n = 0; let s = 0; %>
+<% items.forEach(function(d) { const x = d.q; if (x.type === 'short') s++; else n++; %>
+  <% if (x.context && x.context !== lastCtx) { %><details class="case"><summary>Case / directions</summary><%- rich(x.context) %></details><% } lastCtx = x.context; %>
+  <div class="review <%= d.graded ? (d.correct ? 'right' : 'wrong') : 'self' %>">
+    <div class="review-q"><span class="qn"><%= x.type === 'short' ? 'S' + s : n %>.</span> <%- rich(x.stem) %></div>
+    <% if (x.type === 'mcq' || x.type === 'tf') { %>
+      <ul class="plain opts-review">
+      <% x.options.forEach(function(o) { const chosen = d.response === o.key; const right = o.key === x.answer; %>
+        <li class="<%= right ? 'is-right' : '' %> <%= chosen && !right ? 'is-wrong' : '' %>"><% if (x.type === 'mcq') { %><b><%= o.key %>.</b> <% } %><%- rich(o.text) %><%= chosen ? '  ← your answer' : '' %></li>
+      <% }) %>
+      </ul>
+    <% } else if (x.type === 'numeric') { %>
+      <p>Your answer: <b><%= d.response || '—' %></b> <%= x.unit || '' %> · Answer key: <b><%= x.answer %></b></p>
+    <% } else { %>
+      <% if (d.response) { %><p>Your answer: <%= d.response %></p><% } %>
+      <div class="model"><b>Model answer:</b> <%- rich(x.answer) %></div>
+    <% } %>
+    <% if (x.explanation) { %><div class="model"><b>Explanation:</b> <%- rich(x.explanation) %></div><% } %>
+  </div>
+<% }) %>
+<% } else { %>
+<p class="muted">Answer review is turned off by the administrator.</p>
+<% } %>
+<%- include('partials/foot') %>

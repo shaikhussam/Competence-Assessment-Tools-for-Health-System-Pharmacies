@@ -1,0 +1,29 @@
+<% const v = typeof x !== 'undefined' && x ? x : { type: 'mcq', options: [], answer: '', stem: '', context: '', explanation: '', value: '', unit: '' };
+   const optText = function(k){ const o = (v.options || []).find(function(o){ return o.key === k; }); return o ? o.text : ''; }; %>
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<label>Type
+  <select name="type" class="qtype">
+    <option value="mcq" <%= v.type === 'mcq' ? 'selected' : '' %>>Multiple choice (scored)</option>
+    <option value="tf" <%= v.type === 'tf' ? 'selected' : '' %>>True / false (scored)</option>
+    <option value="numeric" <%= v.type === 'numeric' ? 'selected' : '' %>>Calculation, numeric answer ±2% (scored)</option>
+    <option value="short" <%= v.type === 'short' ? 'selected' : '' %>>Short answer, self-review (not scored)</option>
+  </select></label>
+<label>Case or directions (optional)<textarea name="context" rows="3"><%= v.context || '' %></textarea></label>
+<label>Question<textarea name="stem" rows="3" required><%= v.stem %></textarea></label>
+<div class="when when-mcq">
+  <% 'abcdef'.split('').forEach(function(k){ %><label class="optrow"><b><%= k %>.</b><input name="opt_<%= k %>" value="<%= optText(k) %>"></label><% }) %>
+</div>
+<div class="row">
+  <label class="when when-mcq when-tf when-short">Correct answer <span class="muted small">(letter for multiple choice, true/false, or the model answer)</span><input name="answer" value="<%= v.type === 'numeric' ? '' : v.answer %>"></label>
+  <label class="when when-numeric">Numeric answer<input name="value" value="<%= v.value ?? '' %>" inputmode="decimal"></label>
+  <label class="when when-numeric">Unit<input name="unit" value="<%= v.unit || '' %>" placeholder="mL"></label>
+</div>
+<label>Explanation (optional)<textarea name="explanation" rows="2"><%= v.explanation || '' %></textarea></label>
+<script>
+(function(){
+  var form = document.currentScript.closest('form');
+  var sel = form.querySelector('.qtype');
+  function sync(){ form.querySelectorAll('.when').forEach(function(el){ el.hidden = !el.classList.contains('when-' + sel.value); }); }
+  sel.addEventListener('change', sync); sync();
+})();
+</script>

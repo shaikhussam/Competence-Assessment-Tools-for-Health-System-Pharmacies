@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> · <%= settings.app_name %></title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="logo" aria-hidden="true">℞</span>
+    <span><strong><%= settings.app_name %></strong><small>Pharmacy staff only · <%= settings.facility_name %></small></span>
+  </a>
+  <% if (user) { %>
+  <nav class="nav">
+    <% if (user.role === 'admin') { %>
+      <a href="/admin" class="<%= path === '/admin' || path === '/admin/' ? 'on' : '' %>">Dashboard</a>
+      <a href="/admin/users" class="<%= path.startsWith('/admin/users') ? 'on' : '' %>">Users</a>
+      <a href="/admin/modules" class="<%= path.startsWith('/admin/modules') || path.startsWith('/admin/questions') ? 'on' : '' %>">Modules</a>
+      <a href="/admin/reports" class="<%= path.startsWith('/admin/reports') ? 'on' : '' %>">Reports</a>
+      <a href="/admin/settings" class="<%= path.startsWith('/admin/settings') ? 'on' : '' %>">Settings</a>
+      <a href="/dashboard" class="<%= path === '/dashboard' ? 'on' : '' %>">Learner view</a>
+    <% } else { %>
+      <a href="/dashboard" class="<%= path === '/dashboard' ? 'on' : '' %>">My learning</a>
+      <a href="/history" class="<%= path === '/history' ? 'on' : '' %>">My results</a>
+    <% } %>
+    <a href="/about" class="<%= path === '/about' ? 'on' : '' %>">About</a>
+    <span class="who" title="<%= user.email %>"><%= user.name %><% if (user.role === 'admin') { %> <em class="tag">Admin</em><% } %></span>
+    <a href="/profile/password">Password</a>
+    <form method="post" action="/logout" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link">Sign out</button></form>
+  </nav>
+  <% } %>
+</header>
+<main class="container">
+<% if (flash) { %><div class="flash <%= flash.type %>" role="status"><%= flash.msg %></div><% } %>

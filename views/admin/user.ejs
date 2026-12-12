@@ -1,0 +1,71 @@
+<%- include('../partials/head') %>
+<p class="crumbs"><a href="/admin/users">Users</a> › <%= u.name %></p>
+<h1><%= u.name %> <% if (!u.active) { %><span class="pill failed">Inactive</span><% } %></h1>
+<p class="muted"><%= u.designation || '' %><%= u.department ? ' · ' + u.department : '' %><%= u.employee_id ? ' · ' + u.employee_id : '' %> · <%= u.email %> · last login <%= fmtDate(u.last_login) %></p>
+<div class="stats">
+  <div class="stat"><span class="num"><%= fmtPct(summary.overall) %></span><span>Overall score</span></div>
+  <div class="stat"><span class="num"><%= summary.passedCount %>/<%= summary.quizCount %></span><span>Modules passed</span></div>
+  <div class="stat"><span class="num"><%= summary.completion %>%</span><span>Completion</span><div class="bar"><i style="width:<%= summary.completion %>%"></i></div></div>
+  <div class="stat"><span class="num"><%= attempts.length %></span><span>Attempts</span></div>
+</div>
+<section class="card">
+  <h2>Progress by module</h2>
+  <table class="table compact">
+    <thead><tr><th>Ch</th><th>Module</th><th>Read</th><th>Best</th><th>Attempts</th><th>Status</th><th>Checklist</th><th></th></tr></thead>
+    <tbody>
+    <% summary.modules.forEach(function(m) { %>
+      <tr><td><%= m.chapter %></td><td><%= m.title %></td><td><%= m.readPct %>%</td><td><%= fmtPct(m.best) %></td><td><%= m.attempts %></td>
+        <td><% if (m.gradedCount) { %><span class="pill <%= m.status %>"><%= { passed: 'Passed', failed: 'Not passed', in_progress: 'In progress', not_started: 'Not started' }[m.status] %></span><% } else { %><span class="muted">Reading</span><% } %></td>
+        <td><% if (m.cert) { %><span class="pill <%= m.cert.result === 'competent' ? 'passed' : 'failed' %>"><%= m.cert.result === 'competent' ? 'Competent' : 'Not yet' %></span><% } else { %>—<% } %></td>
+        <td class="nowrap"><a href="/admin/users/<%= u.id %>/certify/<%= m.id %>">Certify</a>
+          <% if (m.attempts) { %>
+          <form method="post" action="/admin/users/<%= u.id %>/reset-attempts" class="inline" onsubmit="return confirm('Delete all attempts for this module?')">
+            <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="module_id" value="<%= m.id %>"><button class="link danger">Reset attempts</button></form>
+          <% } %></td></tr>
+    <% }) %>
+    </tbody>
+  </table>
+</section>
+<section class="card">
+  <h2>Attempt history</h2>
+  <% if (!attempts.length) { %><p class="muted">No attempts yet.</p><% } else { %>
+  <table class="table compact">
+    <thead><tr><th>Date</th><th>Module</th><th>Score</th><th>Result</th><th></th></tr></thead>
+    <tbody>
+    <% attempts.forEach(function(a) { %>
+      <tr><td><%= fmtDate(a.submitted_at) %></td><td>Ch <%= a.chapter %> · <%= a.title %></td><td><%= fmtPct(a.score) %> (<%= a.correct %>/<%= a.total %>)</td>
+      <td><span class="pill <%= a.passed ? 'passed' : 'failed' %>"><%= a.passed ? 'Pass' : 'Fail' %></span></td><td><a href="/attempts/<%= a.id %>">Review</a></td></tr>
+    <% }) %>
+    </tbody>
+  </table>
+  <% } %>
+</section>
+<div class="two-col">
+  <section class="card">
+    <h2>Edit details</h2>
+    <form method="post" action="/admin/users/<%= u.id %>" class="stack">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label>Full name<input name="name" value="<%= u.name %>" required></label>
+      <label>Email<input type="email" name="email" value="<%= u.email %>" required></label>
+      <div class="row">
+        <label>Employee ID<input name="employee_id" value="<%= u.employee_id || '' %>"></label>
+        <label>Designation<select name="designation"><% designations.forEach(function(d){ %><option <%= u.designation === d ? 'selected' : '' %>><%= d %></option><% }) %></select></label>
+      </div>
+      <div class="row">
+        <label>Department<input name="department" value="<%= u.department || '' %>"></label>
+        <label>Role<select name="role"><option value="staff" <%= u.role === 'staff' ? 'selected' : '' %>>Staff</option><option value="admin" <%= u.role === 'admin' ? 'selected' : '' %>>Admin</option></select></label>
+      </div>
+      <label>Status<select name="active"><option value="1" <%= u.active ? 'selected' : '' %>>Active</option><option value="0" <%= u.active ? '' : 'selected' %>>Inactive (cannot sign in)</option></select></label>
+      <button class="btn primary">Save</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Reset password</h2>
+    <form method="post" action="/admin/users/<%= u.id %>/password" class="stack">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label>New temporary password<input name="password" minlength="8" required autocomplete="new-password"></label>
+      <button class="btn">Set temporary password</button>
+    </form>
+  </section>
+</div>
+<%- include('../partials/foot') %>
