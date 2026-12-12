@@ -15,6 +15,7 @@ Usage:  pip install pymupdf && python3 tools/extract_content.py
 import glob
 import json
 import os
+import random
 import re
 import sys
 
@@ -453,7 +454,7 @@ def parse_test(lines):
         rel = ln["rel"]
         t = re.sub(r"^_+\s*", "", t)
         mq = re.match(r"^(\d{1,2})\.\s*(.*)$", t)
-        mo = re.match(r"^([a-f])\.\s+(.*)$", t)
+        mo = re.match(r"^([a-f])[\.\)]\s+(.*)$", t)
         expected = questions[-1]["number"] + 1 if questions else 1
         if mq and (int(mq.group(1)) in (expected, expected + 1) or not questions):
             start_q(int(mq.group(1)), mq.group(2), rel)
@@ -540,6 +541,36 @@ def parse_key(lines):
 NUM_RE = re.compile(r"^([\d,]*\.?\d+)\s*([A-Za-z\u00b5%][A-Za-z\u00b5%/]*(?: per [a-z]+)?)\.?$")
 
 
+# Typographical errors in the source, corrected so the keyed answer reads correctly.
+ERRATA = {
+    (18, 2, "d"): ("a and b", "Option d is printed as \u201ca and d\u201d in the source; it is read here as \u201ca and b\u201d to match the answer key."),
+}
+SUPP_FILE = os.path.join(ROOT, "content", "supplementary_questions.json")
+
+
+def supplementary_for(chap):
+    if not os.path.exists(SUPP_FILE):
+        return []
+    with open(SUPP_FILE, encoding="utf-8") as fh:
+        data = json.load(fh)["chapters"].get(str(chap), [])
+    out = []
+    for i, q in enumerate(data, 1):
+        keys = "abcdef"
+        assert q["answer"] in keys[:len(q["options"])], (chap, q["stem"])
+        correct = q["options"][keys.index(q["answer"])]
+        texts = list(q["options"])
+        # deterministic shuffle so the correct answer is not always in the same position
+        random.Random(f"ashp-{chap}-{i}").shuffle(texts)
+        opts = [{"key": keys[j], "text": t} for j, t in enumerate(texts)]
+        q = dict(q, answer=keys[texts.index(correct)])
+        out.append({
+            "id": f"ch{chap:02d}-s{i:02d}", "number": 100 + i, "section": "Supplementary review",
+            "context": None, "stem": q["stem"], "type": "mcq", "options": opts, "answer": q["answer"],
+            "explanation": "Source: " + q["basis"], "supplementary": True,
+        })
+    return out
+
+
 def build_questions(qs, answers, facility, chap):
     out = []
     for q in qs:
@@ -562,8 +593,13 @@ def build_questions(qs, answers, facility, chap):
         m = re.match(r"^([a-f])(?:\.\s*(.*)|\s*$)", a, re.S)
         multipart = bool(re.match(r"^a[\.\)]", a) and re.search(r"(^|\s)b[\.\)]\s", a[2:]))
         if keys and m and m.group(1) in keys and len(keys) >= 2 and not multipart:
+            note = None
+            for o in q["options"]:
+                fix = ERRATA.get((chap, n, o["key"]))
+                if fix:
+                    o["text"], note = fix
             item.update(type="mcq", options=q["options"], answer=m.group(1),
-                        explanation=(m.group(2) or "").strip() or None)
+                        explanation=(m.group(2) or "").strip() or note)
         elif re.match(r"^(true|false)\b", a, re.I):
             tf = a.split()[0].rstrip(".").lower()
             item.update(type="tf", options=[{"key": "true", "text": "True"}, {"key": "false", "text": "False"}],
@@ -637,6 +673,10 @@ def main():
                           f"short={sum(q['type']=='short' for q in questions):2d} slides_sections={len(guide)} chk={len(checklist)}")
         else:
             report.append(f"ch{ch:02d} {title[:40]:40s} reading-only sections={len(guide)}")
+        supp = supplementary_for(ch)
+        questions += supp
+        if supp:
+            report[-1] += f" +supp={len(supp)}"
         slides = add_checklist_slides(build_slides(title, objectives, guide), checklist)
         modules.append({
             "id": f"ch{ch:02d}-{slugify(title)}"[:60],

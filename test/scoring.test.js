@@ -34,3 +34,14 @@ test('attempt score and pass mark', () => {
   assert.strictEqual(r.passed, true);
   assert.strictEqual(scoreAttempt(qs, { a: 'a' }, 75).passed, false);
 });
+
+test('every module in the content file has a scored quiz', () => {
+  const data = require('../content/modules.json');
+  for (const m of data.modules) {
+    const scored = m.questions.filter((q) => q.type !== 'short');
+    assert.ok(scored.length >= 8, `chapter ${m.chapter} has only ${scored.length} scored questions`);
+    for (const q of scored.filter((x) => x.type === 'mcq')) {
+      assert.ok(q.options.some((o) => o.key === q.answer), `${q.id} answer key not among options`);
+    }
+  }
+});

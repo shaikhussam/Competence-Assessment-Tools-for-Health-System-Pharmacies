@@ -429,7 +429,327 @@
     }
    ],
    "checklist": [],
-   "questions": [],
+   "questions": [
+    {
+     "id": "ch01-s01",
+     "number": 101,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "The Joint Commission considers a competent individual one who",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "has the essential knowledge and skills to perform a job and actually performs it according to defined expectations"
+      },
+      {
+       "key": "b",
+       "text": "has the highest level of knowledge in the profession"
+      },
+      {
+       "key": "c",
+       "text": "has worked in the position for at least three years"
+      },
+      {
+       "key": "d",
+       "text": "holds a current license, regardless of performance"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 1, opening definition of competence",
+     "supplementary": true
+    },
+    {
+     "id": "ch01-s02",
+     "number": 102,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Competence assessment is based on the ability to use",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "specialist knowledge only"
+      },
+      {
+       "key": "b",
+       "text": "advanced knowledge and skills"
+      },
+      {
+       "key": "c",
+       "text": "essential knowledge and skills"
+      },
+      {
+       "key": "d",
+       "text": "knowledge gained from licensure examinations only"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 1: competence is the ability to use essential rather than advanced knowledge and skills",
+     "supplementary": true
+    },
+    {
+     "id": "ch01-s03",
+     "number": 103,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Why do healthcare organizations assess competence instead of relying only on education, experience and licensure?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Competence assessment replaces the need for orientation"
+      },
+      {
+       "key": "b",
+       "text": "Education records are confidential and cannot be checked"
+      },
+      {
+       "key": "c",
+       "text": "Those criteria do not assure that the individual is competent"
+      },
+      {
+       "key": "d",
+       "text": "Licensure is no longer required for pharmacy staff"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 1, Importance of Measuring Competence",
+     "supplementary": true
+    },
+    {
+     "id": "ch01-s04",
+     "number": 104,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Under The Joint Commission standards, the minimum frequency of competence assessment for each person is",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "once in the three-year accreditation cycle"
+      },
+      {
+       "key": "b",
+       "text": "once a month"
+      },
+      {
+       "key": "c",
+       "text": "only at the time of hire"
+      },
+      {
+       "key": "d",
+       "text": "once every five years"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 1, Table 1-1, HR.3.10 EP 5",
+     "supplementary": true
+    },
+    {
+     "id": "ch01-s05",
+     "number": 105,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "The Joint Commission definition of staff includes",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "licensed independent practitioners who are not paid staff or contract employees"
+      },
+      {
+       "key": "b",
+       "text": "permanent, temporary and part-time personnel, contract employees, volunteers and health profession students"
+      },
+      {
+       "key": "c",
+       "text": "only permanent, full-time paid employees"
+      },
+      {
+       "key": "d",
+       "text": "only licensed professionals"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 1, Meeting The Joint Commission Competence-Related Standards",
+     "supplementary": true
+    },
+    {
+     "id": "ch01-s06",
+     "number": 106,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Competence can be assessed through",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "observation only"
+      },
+      {
+       "key": "b",
+       "text": "written or verbal tests only"
+      },
+      {
+       "key": "c",
+       "text": "annual performance evaluations only"
+      },
+      {
+       "key": "d",
+       "text": "written or verbal tests, simulations, observations, or any combination of these"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 1: competence can be assessed through written or verbal tests, simulations, observations, or any combination",
+     "supplementary": true
+    },
+    {
+     "id": "ch01-s07",
+     "number": 107,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which type of competence assessment is preferred?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Assessment of punctuality and attendance"
+      },
+      {
+       "key": "b",
+       "text": "Self-assessment questionnaires"
+      },
+      {
+       "key": "c",
+       "text": "Actual on-the-job assessment of daily work"
+      },
+      {
+       "key": "d",
+       "text": "Review of the employee's academic transcript"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 1: actual on-the-job assessments of daily work are preferred; simulated assessments may be necessary",
+     "supplementary": true
+    },
+    {
+     "id": "ch01-s08",
+     "number": 108,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Some surveyors describe performance evaluations as covering issues such as",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "the ability to prepare sterile products"
+      },
+      {
+       "key": "b",
+       "text": "operation of laminar airflow hoods"
+      },
+      {
+       "key": "c",
+       "text": "punctuality, attitude and compliance with policies and procedures"
+      },
+      {
+       "key": "d",
+       "text": "dosage calculations"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 1, distinction between performance evaluation and competence assessment",
+     "supplementary": true
+    },
+    {
+     "id": "ch01-s09",
+     "number": 109,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "The written tests in this program are designed to assess",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "the higher level of knowledge expected of a specialist"
+      },
+      {
+       "key": "b",
+       "text": "facility-specific policies only"
+      },
+      {
+       "key": "c",
+       "text": "the basic knowledge expected of the employee"
+      },
+      {
+       "key": "d",
+       "text": "management and leadership skills"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 1, How to Use This Book, Written Tests",
+     "supplementary": true
+    },
+    {
+     "id": "ch01-s10",
+     "number": 110,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which of the following is one of the five types of tools in this manual?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Performance improvement dashboards"
+      },
+      {
+       "key": "b",
+       "text": "Pharmacy budget templates"
+      },
+      {
+       "key": "c",
+       "text": "Initial skills assessments"
+      },
+      {
+       "key": "d",
+       "text": "Drug formularies"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 1: job descriptions, initial skills assessments, competence checklists, written tests and study guides",
+     "supplementary": true
+    },
+    {
+     "id": "ch01-s11",
+     "number": 111,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "According to the study guides section, study guides",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "provide a general review of the topic and the basic knowledge expected, and should be supplemented with other references as needed"
+      },
+      {
+       "key": "b",
+       "text": "replace the competence checklists"
+      },
+      {
+       "key": "c",
+       "text": "are only for pharmacy directors"
+      },
+      {
+       "key": "d",
+       "text": "are complete educational and training programs"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 1, How to Use This Book, Study Guides",
+     "supplementary": true
+    }
+   ],
    "source": [
     "48008_ch01_p01-12.indd.pdf"
    ]
@@ -669,7 +989,327 @@
     }
    ],
    "checklist": [],
-   "questions": [],
+   "questions": [
+    {
+     "id": "ch02-s01",
+     "number": 101,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "What provides the foundation of a competence assessment program?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Annual salary reviews"
+      },
+      {
+       "key": "b",
+       "text": "Disciplinary records"
+      },
+      {
+       "key": "c",
+       "text": "Job descriptions that clearly define qualifications, reporting relationships, authority and responsibilities"
+      },
+      {
+       "key": "d",
+       "text": "Inventory reports"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 2, Setting the Foundation: Job Descriptions",
+     "supplementary": true
+    },
+    {
+     "id": "ch02-s02",
+     "number": 102,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Job descriptions should be reviewed, revised, signed and dated by employees and their supervisors",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "annually or as provided for in the facility's personnel policies"
+      },
+      {
+       "key": "b",
+       "text": "only when an employee is hired"
+      },
+      {
+       "key": "c",
+       "text": "every five years"
+      },
+      {
+       "key": "d",
+       "text": "only when the employee is disciplined"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 2, Job Descriptions",
+     "supplementary": true
+    },
+    {
+     "id": "ch02-s03",
+     "number": 103,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Performance standards in job descriptions must be",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "identical for every position in the hospital"
+      },
+      {
+       "key": "b",
+       "text": "set only by the manager without employee input"
+      },
+      {
+       "key": "c",
+       "text": "realistic, relevant, achievable and measurable"
+      },
+      {
+       "key": "d",
+       "text": "kept confidential from the employee"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 2, Job Descriptions note on performance standards",
+     "supplementary": true
+    },
+    {
+     "id": "ch02-s04",
+     "number": 104,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Good procedures",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "are reviewed only by the director of pharmacy"
+      },
+      {
+       "key": "b",
+       "text": "describe a standard method for doing what must be done"
+      },
+      {
+       "key": "c",
+       "text": "are optional once staff are competent"
+      },
+      {
+       "key": "d",
+       "text": "describe what must be done"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 2, Policies and Procedures",
+     "supplementary": true
+    },
+    {
+     "id": "ch02-s05",
+     "number": 105,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "The three components of professional competence are",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "speed, accuracy and punctuality"
+      },
+      {
+       "key": "b",
+       "text": "skill, professional socialization and judgment"
+      },
+      {
+       "key": "c",
+       "text": "knowledge, attendance and attitude"
+      },
+      {
+       "key": "d",
+       "text": "education, licensure and experience"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 2, Components of Professional Competence",
+     "supplementary": true
+    },
+    {
+     "id": "ch02-s06",
+     "number": 106,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Determining the correct dosage of a medication for a pediatric patient is an example of",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "psychomotor skill only"
+      },
+      {
+       "key": "b",
+       "text": "performance evaluation"
+      },
+      {
+       "key": "c",
+       "text": "knowledge and intellectual problem-solving skill"
+      },
+      {
+       "key": "d",
+       "text": "professional socialization"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 2, Components of Professional Competence (Skill)",
+     "supplementary": true
+    },
+    {
+     "id": "ch02-s07",
+     "number": 107,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which competence assessment method is strongest in accuracy of measurement and generalization, provided enough questions are asked?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Self-assessment"
+      },
+      {
+       "key": "b",
+       "text": "Cognitive (written multiple-choice) tests"
+      },
+      {
+       "key": "c",
+       "text": "Simulations"
+      },
+      {
+       "key": "d",
+       "text": "Direct observation"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 2, Methods for Assessing Competence",
+     "supplementary": true
+    },
+    {
+     "id": "ch02-s08",
+     "number": 108,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "The main strength of direct observation of process or product is",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "extrapolation to practice"
+      },
+      {
+       "key": "b",
+       "text": "generalization to similar tasks"
+      },
+      {
+       "key": "c",
+       "text": "it takes very little time"
+      },
+      {
+       "key": "d",
+       "text": "accuracy of measurement"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 2, Methods for Assessing Competence",
+     "supplementary": true
+    },
+    {
+     "id": "ch02-s09",
+     "number": 109,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Because no single method gives a valid and reliable assessment of clinical competence, the best approach is",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "to rely on peer opinion"
+      },
+      {
+       "key": "b",
+       "text": "a combination of two or three methods"
+      },
+      {
+       "key": "c",
+       "text": "to use only written tests"
+      },
+      {
+       "key": "d",
+       "text": "to assess only at the time of hire"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 2, Combining Methods for Assessing Competence",
+     "supplementary": true
+    },
+    {
+     "id": "ch02-s10",
+     "number": 110,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "An initial assessment of basic competence should ideally be completed",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "after the first year of employment"
+      },
+      {
+       "key": "b",
+       "text": "only if problems are reported"
+      },
+      {
+       "key": "c",
+       "text": "at the end of the three-year accreditation cycle"
+      },
+      {
+       "key": "d",
+       "text": "during the initial employment period and before the individual works alone"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 2, Making an Initial Assessment of Competence",
+     "supplementary": true
+    },
+    {
+     "id": "ch02-s11",
+     "number": 111,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Documentation of competence should include, at a minimum,",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "the names of all staff in the department"
+      },
+      {
+       "key": "b",
+       "text": "the employee's salary grade"
+      },
+      {
+       "key": "c",
+       "text": "only the employee's signature"
+      },
+      {
+       "key": "d",
+       "text": "date, reason, method(s), outcome, recommendations, and date of re-evaluation or next assessment"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 2, Documenting Competence",
+     "supplementary": true
+    }
+   ],
    "source": [
     "48008_ch02_p13-20.indd.pdf"
    ]
@@ -3630,6 +4270,325 @@
      "options": null,
      "answer": "Nothing should be stored so as to obstruct the visibility and accessibility of fire extinguishers, smoke detectors, and alarms. Nothing should be stored within 18 inches of sprinklers (state and local regulations may vary).",
      "explanation": null
+    },
+    {
+     "id": "ch14-s01",
+     "number": 101,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "What is the proper way to store containers of flammable or explosive chemicals?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Next to combustible materials such as cartons"
+      },
+      {
+       "key": "b",
+       "text": "Upright, away from heat, sparks or flames, preferably in a cabinet designed for flammable substances"
+      },
+      {
+       "key": "c",
+       "text": "On the top shelf near the ceiling"
+      },
+      {
+       "key": "d",
+       "text": "In a standard refrigerator"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 14 answer key, question 9",
+     "supplementary": true
+    },
+    {
+     "id": "ch14-s02",
+     "number": 102,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which is an acceptable way to dispose of flammable or explosive chemicals?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Placing them in the trash"
+      },
+      {
+       "key": "b",
+       "text": "None of these methods should be used"
+      },
+      {
+       "key": "c",
+       "text": "Pouring them into the sewage system"
+      },
+      {
+       "key": "d",
+       "text": "Incineration"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 14 answer key, question 9",
+     "supplementary": true
+    },
+    {
+     "id": "ch14-s03",
+     "number": 103,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Flammable liquids and gases may be stored in a refrigerator only if the refrigerator is",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "kept below 2°C"
+      },
+      {
+       "key": "b",
+       "text": "labeled with a warning sign"
+      },
+      {
+       "key": "c",
+       "text": "located in the pharmacy"
+      },
+      {
+       "key": "d",
+       "text": "specially constructed and explosion proof"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 14 answer key, question 11",
+     "supplementary": true
+    },
+    {
+     "id": "ch14-s04",
+     "number": 104,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Bulk containers of concentrated acids or caustic materials should be stored",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "on the highest shelf"
+      },
+      {
+       "key": "b",
+       "text": "next to internal medications"
+      },
+      {
+       "key": "c",
+       "text": "in the medication refrigerator"
+      },
+      {
+       "key": "d",
+       "text": "on the shelf closest to floor level"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 14 answer key, question 12",
+     "supplementary": true
+    },
+    {
+     "id": "ch14-s05",
+     "number": 105,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Medications for internal use and medications intended for external use should be",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "stored together alphabetically"
+      },
+      {
+       "key": "b",
+       "text": "stored in the same bin"
+      },
+      {
+       "key": "c",
+       "text": "stored together if both are oral"
+      },
+      {
+       "key": "d",
+       "text": "stored separately"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 14 answer key, question 13",
+     "supplementary": true
+    },
+    {
+     "id": "ch14-s06",
+     "number": 106,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Drugs and nondrug items such as food should",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "be stored together only in refrigerators"
+      },
+      {
+       "key": "b",
+       "text": "be stored together if labeled"
+      },
+      {
+       "key": "c",
+       "text": "be stored together to save space"
+      },
+      {
+       "key": "d",
+       "text": "not be stored together in the same area"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 14 answer key, question 14",
+     "supplementary": true
+    },
+    {
+     "id": "ch14-s07",
+     "number": 107,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "To minimize the risk of accidental poisoning, poisons should be",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "labeled \"POISON\" and locked up or stored where access is limited to authorized personnel"
+      },
+      {
+       "key": "b",
+       "text": "stored with external medications on open shelves"
+      },
+      {
+       "key": "c",
+       "text": "stored at the pharmacy counter"
+      },
+      {
+       "key": "d",
+       "text": "kept in unlabeled containers"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 14 answer key, question 15",
+     "supplementary": true
+    },
+    {
+     "id": "ch14-s08",
+     "number": 108,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "The minimum distance required between the ceiling and items stored on top shelves is",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "18 inches (state and local regulations may vary)"
+      },
+      {
+       "key": "b",
+       "text": "12 inches"
+      },
+      {
+       "key": "c",
+       "text": "36 inches"
+      },
+      {
+       "key": "d",
+       "text": "6 inches"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 14 answer key, question 17",
+     "supplementary": true
+    },
+    {
+     "id": "ch14-s09",
+     "number": 109,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "What may be stored in stairwells, corridors or passageways?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Empty cartons"
+      },
+      {
+       "key": "b",
+       "text": "Medication carts"
+      },
+      {
+       "key": "c",
+       "text": "Items for less than 24 hours"
+      },
+      {
+       "key": "d",
+       "text": "Nothing"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 14 answer key, questions 18 and 19",
+     "supplementary": true
+    },
+    {
+     "id": "ch14-s10",
+     "number": 110,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Exits from the pharmacy",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "may be locked after hours with a sign"
+      },
+      {
+       "key": "b",
+       "text": "may be partly blocked if a second exit exists"
+      },
+      {
+       "key": "c",
+       "text": "must not be locked, blocked or have access restricted in any way"
+      },
+      {
+       "key": "d",
+       "text": "may be used for temporary storage"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 14 answer key, question 20",
+     "supplementary": true
+    },
+    {
+     "id": "ch14-s11",
+     "number": 111,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Nothing should be stored within what distance of sprinklers?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "18 inches (state and local regulations may vary)"
+      },
+      {
+       "key": "b",
+       "text": "6 inches"
+      },
+      {
+       "key": "c",
+       "text": "24 inches"
+      },
+      {
+       "key": "d",
+       "text": "12 inches"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 14 answer key, question 21",
+     "supplementary": true
     }
    ],
    "source": [
@@ -3706,7 +4665,240 @@
     "Demonstrates knowledge of how to handle unidentified persons.",
     "Demonstrates knowledge of what to do when a security problem is identified (e.g., theft, infant abduction, presence of firearms or other weapons, violence, suspicious persons)."
    ],
-   "questions": [],
+   "questions": [
+    {
+     "id": "ch15-s01",
+     "number": 101,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "According to the security competence checklist, staff must know the location of",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "the director's office keys"
+      },
+      {
+       "key": "b",
+       "text": "the health system's and the pharmacy department's security policies and procedures"
+      },
+      {
+       "key": "c",
+       "text": "the staff payroll records"
+      },
+      {
+       "key": "d",
+       "text": "only the hospital's fire plan"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 15 competence checklist",
+     "supplementary": true
+    },
+    {
+     "id": "ch15-s02",
+     "number": 102,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Security of medications and the pharmacy department must be maintained in accordance with",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "the wishes of visitors"
+      },
+      {
+       "key": "b",
+       "text": "legal requirements and the health system's policies and procedures"
+      },
+      {
+       "key": "c",
+       "text": "personal preference"
+      },
+      {
+       "key": "d",
+       "text": "verbal instructions from any staff member"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 15 competence checklist",
+     "supplementary": true
+    },
+    {
+     "id": "ch15-s03",
+     "number": 103,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which of the following must pharmacy staff know as part of security competence?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "The combination of every safe in the hospital"
+      },
+      {
+       "key": "b",
+       "text": "The home addresses of all staff"
+      },
+      {
+       "key": "c",
+       "text": "The vendor price list"
+      },
+      {
+       "key": "d",
+       "text": "Who is permitted access to the pharmacy department"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 15 competence checklist",
+     "supplementary": true
+    },
+    {
+     "id": "ch15-s04",
+     "number": 104,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "The security checklist requires staff to know what to do if",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "a prescriber is late"
+      },
+      {
+       "key": "b",
+       "text": "the cafeteria is closed"
+      },
+      {
+       "key": "c",
+       "text": "unauthorized personnel enter the pharmacy department"
+      },
+      {
+       "key": "d",
+       "text": "the pharmacy runs out of printer paper"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 15 competence checklist",
+     "supplementary": true
+    },
+    {
+     "id": "ch15-s05",
+     "number": 105,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which of the following is listed as an example of a security problem staff must know how to respond to?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "A billing error"
+      },
+      {
+       "key": "b",
+       "text": "Infant abduction"
+      },
+      {
+       "key": "c",
+       "text": "A delayed delivery"
+      },
+      {
+       "key": "d",
+       "text": "A drug shortage"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 15 competence checklist (theft, infant abduction, firearms or other weapons, violence, suspicious persons)",
+     "supplementary": true
+    },
+    {
+     "id": "ch15-s06",
+     "number": 106,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which of the following is NOT listed as an example of a security problem in the checklist?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Presence of firearms or other weapons"
+      },
+      {
+       "key": "b",
+       "text": "An expired medication on the shelf"
+      },
+      {
+       "key": "c",
+       "text": "Suspicious persons"
+      },
+      {
+       "key": "d",
+       "text": "Theft"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 15 competence checklist",
+     "supplementary": true
+    },
+    {
+     "id": "ch15-s07",
+     "number": 107,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Staff must demonstrate knowledge of how to handle",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "insurance claims"
+      },
+      {
+       "key": "b",
+       "text": "formulary requests"
+      },
+      {
+       "key": "c",
+       "text": "parking permits"
+      },
+      {
+       "key": "d",
+       "text": "unidentified persons"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 15 competence checklist",
+     "supplementary": true
+    },
+    {
+     "id": "ch15-s08",
+     "number": 108,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Answers about the specific security measures present in the pharmacy and who has access are",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "facility-specific; follow your department's security policies and procedures"
+      },
+      {
+       "key": "b",
+       "text": "not part of competence assessment"
+      },
+      {
+       "key": "c",
+       "text": "the same in every hospital"
+      },
+      {
+       "key": "d",
+       "text": "set by the drug manufacturer"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 15 answer key: questions 1–7 are facility-specific",
+     "supplementary": true
+    }
+   ],
    "source": [
     "48008_ch15_p145-148.indd.pdf"
    ]
@@ -3839,6 +5031,267 @@
      ],
      "answer": "a. RACE: Rescue, Alarm, Contain, Extinguish b. PASS: Pull, Aim, Squeeze, Sweep",
      "explanation": null
+    },
+    {
+     "id": "ch16-s01",
+     "number": 101,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "In the fire response acronym RACE, the letters stand for",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Run, Alert, Call, Exit"
+      },
+      {
+       "key": "b",
+       "text": "Remove, Activate, Close, Evacuate"
+      },
+      {
+       "key": "c",
+       "text": "Report, Assist, Contain, Escape"
+      },
+      {
+       "key": "d",
+       "text": "Rescue, Alarm, Contain, Extinguish"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 16 answer key, question 12",
+     "supplementary": true
+    },
+    {
+     "id": "ch16-s02",
+     "number": 102,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "In the fire extinguisher acronym PASS, the letters stand for",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Push, Aim, Spray, Stop"
+      },
+      {
+       "key": "b",
+       "text": "Point, Activate, Spray, Sweep"
+      },
+      {
+       "key": "c",
+       "text": "Pull, Aim, Squeeze, Sweep"
+      },
+      {
+       "key": "d",
+       "text": "Pull, Alert, Squeeze, Spray"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 16 answer key, question 12",
+     "supplementary": true
+    },
+    {
+     "id": "ch16-s03",
+     "number": 103,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "When operating a fire extinguisher, where should the nozzle be pointed?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "At the top of the flames"
+      },
+      {
+       "key": "b",
+       "text": "At the smoke"
+      },
+      {
+       "key": "c",
+       "text": "At the ceiling above the fire"
+      },
+      {
+       "key": "d",
+       "text": "At the base of the fire"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 16 answer key, question 11",
+     "supplementary": true
+    },
+    {
+     "id": "ch16-s04",
+     "number": 104,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "What is the first step in operating a fire extinguisher?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Squeeze the lever"
+      },
+      {
+       "key": "b",
+       "text": "Pull the pin"
+      },
+      {
+       "key": "c",
+       "text": "Aim at the base of the fire"
+      },
+      {
+       "key": "d",
+       "text": "Sweep back and forth"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 16 answer key, question 11",
+     "supplementary": true
+    },
+    {
+     "id": "ch16-s05",
+     "number": 105,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "After squeezing the lever of the extinguisher, you should",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "put it down and leave"
+      },
+      {
+       "key": "b",
+       "text": "sweep the extinguisher back and forth"
+      },
+      {
+       "key": "c",
+       "text": "hold it still at the top of the flames"
+      },
+      {
+       "key": "d",
+       "text": "point it at the ceiling"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 16 answer key, question 11",
+     "supplementary": true
+    },
+    {
+     "id": "ch16-s06",
+     "number": 106,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "In RACE, what does the \"C\" step mean?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Check the exits"
+      },
+      {
+       "key": "b",
+       "text": "Contain"
+      },
+      {
+       "key": "c",
+       "text": "Clear the shelves"
+      },
+      {
+       "key": "d",
+       "text": "Call the director"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 16 answer key, question 12",
+     "supplementary": true
+    },
+    {
+     "id": "ch16-s07",
+     "number": 107,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "According to the fire safety checklist, staff must know the location of",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "the nearest and the next nearest fire alarm"
+      },
+      {
+       "key": "b",
+       "text": "the parking lot"
+      },
+      {
+       "key": "c",
+       "text": "the pharmacy's supplier warehouse"
+      },
+      {
+       "key": "d",
+       "text": "only the hospital's main entrance"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 16 competence checklist",
+     "supplementary": true
+    },
+    {
+     "id": "ch16-s08",
+     "number": 108,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which of the following is part of fire safety competence in the checklist?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Knowing the price of fire extinguishers"
+      },
+      {
+       "key": "b",
+       "text": "Writing the hospital fire plan"
+      },
+      {
+       "key": "c",
+       "text": "Repairing sprinkler systems"
+      },
+      {
+       "key": "d",
+       "text": "Knowing the code name for a fire and how to report a fire in or near the department"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 16 competence checklist",
+     "supplementary": true
+    },
+    {
+     "id": "ch16-s09",
+     "number": 109,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "The location of fire alarms, extinguishers, evacuation routes and the fire code name are",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "facility-specific; follow your facility's fire response plan"
+      },
+      {
+       "key": "b",
+       "text": "not needed by pharmacy staff"
+      },
+      {
+       "key": "c",
+       "text": "set by the drug manufacturer"
+      },
+      {
+       "key": "d",
+       "text": "the same in all hospitals"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 16 answer key: questions 1–10 are facility-specific",
+     "supplementary": true
     }
    ],
    "source": [
@@ -4930,6 +6383,354 @@
      "options": null,
      "answer": "The purpose of the Resource Conservation and Recovery Act (RCRA) is to provide a means for tracking hazardous waste.",
      "explanation": null
+    },
+    {
+     "id": "ch17-s01",
+     "number": 101,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "The OSHA Hazard Communication Standard is better known as the",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Resource Conservation and Recovery Act"
+      },
+      {
+       "key": "b",
+       "text": "\"right to know\" law"
+      },
+      {
+       "key": "c",
+       "text": "Poison Prevention Packaging Act"
+      },
+      {
+       "key": "d",
+       "text": "Controlled Substances Act"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 17 study guide, The Hazard Communication Standard",
+     "supplementary": true
+    },
+    {
+     "id": "ch17-s02",
+     "number": 102,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "The Right To Know Law requires employers to develop a written hazard communication program that includes",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "only annual medical exams"
+      },
+      {
+       "key": "b",
+       "text": "only warning signs on doors"
+      },
+      {
+       "key": "c",
+       "text": "a list of employee home addresses"
+      },
+      {
+       "key": "d",
+       "text": "a means to identify and warn employees of hazardous chemicals, Material Safety Data Sheets, and an employee information and training program"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 17 answer key, question 25",
+     "supplementary": true
+    },
+    {
+     "id": "ch17-s03",
+     "number": 103,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which document provides information on a hazardous substance's health hazards, exposure routes, protective equipment and spill cleanup?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "The medication administration record"
+      },
+      {
+       "key": "b",
+       "text": "The Material Safety Data Sheet (MSDS)"
+      },
+      {
+       "key": "c",
+       "text": "The purchase invoice"
+      },
+      {
+       "key": "d",
+       "text": "The formulary"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 17 answer key, questions 2 and 6",
+     "supplementary": true
+    },
+    {
+     "id": "ch17-s04",
+     "number": 104,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "An MSDS for a new hazardous material can be obtained from",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "the patient"
+      },
+      {
+       "key": "b",
+       "text": "manufacturers and wholesale distributors"
+      },
+      {
+       "key": "c",
+       "text": "the hospital cafeteria"
+      },
+      {
+       "key": "d",
+       "text": "the poison control center only"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 17 answer key, question 10",
+     "supplementary": true
+    },
+    {
+     "id": "ch17-s05",
+     "number": 105,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "On an MSDS, the abbreviation STEL means",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "sterile technique exposure level"
+      },
+      {
+       "key": "b",
+       "text": "safe threshold exposure limit"
+      },
+      {
+       "key": "c",
+       "text": "standard toxic exposure level"
+      },
+      {
+       "key": "d",
+       "text": "short-term exposure limit"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 17 answer key, question 9",
+     "supplementary": true
+    },
+    {
+     "id": "ch17-s06",
+     "number": 106,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "On an MSDS, the abbreviation PEL means",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "primary exposure location"
+      },
+      {
+       "key": "b",
+       "text": "personal equipment level"
+      },
+      {
+       "key": "c",
+       "text": "permissible exposure limit"
+      },
+      {
+       "key": "d",
+       "text": "protective eyewear limit"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 17 answer key, question 9",
+     "supplementary": true
+    },
+    {
+     "id": "ch17-s07",
+     "number": 107,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Hazardous medications must be prepared in",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "an open countertop with good ventilation"
+      },
+      {
+       "key": "b",
+       "text": "any horizontal laminar airflow hood"
+      },
+      {
+       "key": "c",
+       "text": "the same hood used for all other sterile products"
+      },
+      {
+       "key": "d",
+       "text": "a biological safety cabinet (BSC) or compounding aseptic containment isolator (CACI) used only for hazardous medications"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 17 answer key, question 14",
+     "supplementary": true
+    },
+    {
+     "id": "ch17-s08",
+     "number": 108,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Why may a biohazard label NOT be used to identify a compounded hazardous medication?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "It refers to infectious hazards, not chemical hazards"
+      },
+      {
+       "key": "b",
+       "text": "It is too large"
+      },
+      {
+       "key": "c",
+       "text": "It is only for controlled substances"
+      },
+      {
+       "key": "d",
+       "text": "It is not required by any regulation"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 17 answer key, question 17",
+     "supplementary": true
+    },
+    {
+     "id": "ch17-s09",
+     "number": 109,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "If a hazardous material splashes in your eyes, you should",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "apply an eye ointment and wait"
+      },
+      {
+       "key": "b",
+       "text": "rub your eyes and continue working"
+      },
+      {
+       "key": "c",
+       "text": "flush with a continuous stream of water for 15 minutes holding the eyelids open, then seek medical attention"
+      },
+      {
+       "key": "d",
+       "text": "rinse for 1 minute only"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 17 answer key, question 21",
+     "supplementary": true
+    },
+    {
+     "id": "ch17-s10",
+     "number": 110,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "If a hazardous material contacts your skin, you should",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "wipe it with a dry towel only"
+      },
+      {
+       "key": "b",
+       "text": "apply alcohol and continue working"
+      },
+      {
+       "key": "c",
+       "text": "cover it with a bandage"
+      },
+      {
+       "key": "d",
+       "text": "remove contaminated clothing, wash the area thoroughly with soap and water for 15 minutes, and seek medical attention"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 17 answer key, question 22",
+     "supplementary": true
+    },
+    {
+     "id": "ch17-s11",
+     "number": 111,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "When transporting hazardous medications, they must be",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "sent through the pneumatic tube unwrapped"
+      },
+      {
+       "key": "b",
+       "text": "placed in sealed plastic bags and transported in labeled containers designed to prevent breakage and contain leakage"
+      },
+      {
+       "key": "c",
+       "text": "carried by hand without packaging"
+      },
+      {
+       "key": "d",
+       "text": "mixed with other medications to save trips"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 17 answer key, question 12",
+     "supplementary": true
+    },
+    {
+     "id": "ch17-s12",
+     "number": 112,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "The purpose of the Resource Conservation and Recovery Act (RCRA) is to",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "provide a means for tracking hazardous waste"
+      },
+      {
+       "key": "b",
+       "text": "protect patient privacy"
+      },
+      {
+       "key": "c",
+       "text": "set medication prices"
+      },
+      {
+       "key": "d",
+       "text": "regulate controlled substances"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 17 answer key, question 23",
+     "supplementary": true
     }
    ],
    "source": [
@@ -5235,9 +7036,30 @@
      "number": 1,
      "section": null,
      "context": null,
-     "stem": "An area near your hospital has been hit by a large tornado. There is a widespread power outage, but the hospital is able to operate on backup generator power. Many homes and businesses have been damaged including a metal smelting plant. This emergency situation could be classified as a a) natural disaster b) biological emergency c) chemical emergency d) a and b e) a and c",
-     "type": "short",
-     "options": null,
+     "stem": "An area near your hospital has been hit by a large tornado. There is a widespread power outage, but the hospital is able to operate on backup generator power. Many homes and businesses have been damaged including a metal smelting plant. This emergency situation could be classified as a",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "natural disaster"
+      },
+      {
+       "key": "b",
+       "text": "biological emergency"
+      },
+      {
+       "key": "c",
+       "text": "chemical emergency"
+      },
+      {
+       "key": "d",
+       "text": "a and b"
+      },
+      {
+       "key": "e",
+       "text": "a and c"
+      }
+     ],
      "answer": "e",
      "explanation": null
     },
@@ -5247,10 +7069,31 @@
      "section": null,
      "context": null,
      "stem": "A hazard vulnerability analysis",
-     "type": "short",
-     "options": null,
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "identifies emergencies that may occur"
+      },
+      {
+       "key": "b",
+       "text": "assesses preparedness for emergencies"
+      },
+      {
+       "key": "c",
+       "text": "outlines processes that will be implemented during emergencies"
+      },
+      {
+       "key": "d",
+       "text": "a and b"
+      },
+      {
+       "key": "e",
+       "text": "a, b, and c"
+      }
+     ],
      "answer": "d",
-     "explanation": null
+     "explanation": "Option d is printed as “a and d” in the source; it is read here as “a and b” to match the answer key."
     },
     {
      "id": "ch18-q16",
@@ -5273,6 +7116,238 @@
      "options": null,
      "answer": "Anthrax: examples include ciprofloxacin, doxycycline Clostridium botulinum: botulinum antitoxin Sarin: examples include atropine and pralidoxime Cyanide: examples include Cyanide Antidote Kit (amyl nitrite + sodium nitrite + sodium thiosulfate), hydroxocobalamin, dicobalt EDTA, dimethylaminophenol (4-DMAP). Cesium-137: Prussian blue (ferric hexacyanoferrate)",
      "explanation": null
+    },
+    {
+     "id": "ch18-s01",
+     "number": 101,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which of the following is listed as a chemical agent that may be involved in chemical emergencies?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Anthrax"
+      },
+      {
+       "key": "b",
+       "text": "Clostridium botulinum"
+      },
+      {
+       "key": "c",
+       "text": "Sarin"
+      },
+      {
+       "key": "d",
+       "text": "Cesium-137"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 18 answer key, question 16",
+     "supplementary": true
+    },
+    {
+     "id": "ch18-s02",
+     "number": 102,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which medication is given as an example for treatment of persons exposed to anthrax?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Pralidoxime"
+      },
+      {
+       "key": "b",
+       "text": "Ciprofloxacin"
+      },
+      {
+       "key": "c",
+       "text": "Prussian blue"
+      },
+      {
+       "key": "d",
+       "text": "Botulinum antitoxin"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 18 answer key, question 17",
+     "supplementary": true
+    },
+    {
+     "id": "ch18-s03",
+     "number": 103,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which medications are given as examples for treatment of Sarin exposure?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Ciprofloxacin and doxycycline"
+      },
+      {
+       "key": "b",
+       "text": "Prussian blue"
+      },
+      {
+       "key": "c",
+       "text": "Atropine and pralidoxime"
+      },
+      {
+       "key": "d",
+       "text": "Botulinum antitoxin"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 18 answer key, question 17",
+     "supplementary": true
+    },
+    {
+     "id": "ch18-s04",
+     "number": 104,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Prussian blue (ferric hexacyanoferrate) is given as an example of treatment for exposure to",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Cesium-137"
+      },
+      {
+       "key": "b",
+       "text": "cyanide"
+      },
+      {
+       "key": "c",
+       "text": "Sarin"
+      },
+      {
+       "key": "d",
+       "text": "anthrax"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 18 answer key, question 17",
+     "supplementary": true
+    },
+    {
+     "id": "ch18-s05",
+     "number": 105,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Persons exposed to Clostridium botulinum may be treated with",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "hydroxocobalamin"
+      },
+      {
+       "key": "b",
+       "text": "Prussian blue"
+      },
+      {
+       "key": "c",
+       "text": "atropine"
+      },
+      {
+       "key": "d",
+       "text": "botulinum antitoxin"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 18 answer key, question 17",
+     "supplementary": true
+    },
+    {
+     "id": "ch18-s06",
+     "number": 106,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which of the following is given as an example of a treatment for cyanide exposure?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Prussian blue"
+      },
+      {
+       "key": "b",
+       "text": "Doxycycline"
+      },
+      {
+       "key": "c",
+       "text": "Hydroxocobalamin"
+      },
+      {
+       "key": "d",
+       "text": "Botulinum antitoxin"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 18 answer key, question 17",
+     "supplementary": true
+    },
+    {
+     "id": "ch18-s07",
+     "number": 107,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which of the following is also listed among agents that may be involved in chemical emergencies?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Ciprofloxacin"
+      },
+      {
+       "key": "b",
+       "text": "Chlorine"
+      },
+      {
+       "key": "c",
+       "text": "Cesium-137"
+      },
+      {
+       "key": "d",
+       "text": "Anthrax"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 18 answer key, question 16",
+     "supplementary": true
+    },
+    {
+     "id": "ch18-s08",
+     "number": 108,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "The location of the emergency operations plans and your personal responsibilities in an emergency are",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "identical in every hospital"
+      },
+      {
+       "key": "b",
+       "text": "facility-specific; follow your facility's emergency operations plan"
+      },
+      {
+       "key": "c",
+       "text": "not the concern of pharmacy staff"
+      },
+      {
+       "key": "d",
+       "text": "decided at the time of the emergency"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 18 answer key: questions 3–15 are facility-specific",
+     "supplementary": true
     }
    ],
    "source": [
@@ -6154,6 +8229,209 @@
      ],
      "answer": "c",
      "explanation": null
+    },
+    {
+     "id": "ch19-s01",
+     "number": 101,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "The single most important procedure for preventing nosocomial (healthcare-associated) infections is",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "wearing a mask at all times"
+      },
+      {
+       "key": "b",
+       "text": "wearing gloves for every task"
+      },
+      {
+       "key": "c",
+       "text": "using antibiotics prophylactically"
+      },
+      {
+       "key": "d",
+       "text": "hand hygiene (handwashing and alcohol-based hand rubs)"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 19 answer key, question 5",
+     "supplementary": true
+    },
+    {
+     "id": "ch19-s02",
+     "number": 102,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which statement about handwashing and gloves is correct?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Gloves replace the need for handwashing"
+      },
+      {
+       "key": "b",
+       "text": "Gloves are needed only for chemotherapy"
+      },
+      {
+       "key": "c",
+       "text": "Handwashing is the cornerstone of infection control and is not replaced by the use of gloves"
+      },
+      {
+       "key": "d",
+       "text": "Handwashing is only needed when hands look dirty"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 19 answer key, question 17",
+     "supplementary": true
+    },
+    {
+     "id": "ch19-s03",
+     "number": 103,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "An opened multiple-dose vial should be discarded before its beyond-use date if it shows",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "a printed lot number"
+      },
+      {
+       "key": "b",
+       "text": "signs of gross contamination, crystallization, precipitation or cloudiness"
+      },
+      {
+       "key": "c",
+       "text": "a pharmacy barcode"
+      },
+      {
+       "key": "d",
+       "text": "a manufacturer's label"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 19 answer key, question 8",
+     "supplementary": true
+    },
+    {
+     "id": "ch19-s04",
+     "number": 104,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which of the following is an example of when you should wash your hands at work?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Only after handling chemotherapy"
+      },
+      {
+       "key": "b",
+       "text": "Only at the end of the shift"
+      },
+      {
+       "key": "c",
+       "text": "Before preparing sterile products"
+      },
+      {
+       "key": "d",
+       "text": "Only when gloves tear"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 19 answer key, question 12",
+     "supplementary": true
+    },
+    {
+     "id": "ch19-s05",
+     "number": 105,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Standard precautions apply to which of the following body fluids?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Sweat only"
+      },
+      {
+       "key": "b",
+       "text": "Cerebrospinal fluid"
+      },
+      {
+       "key": "c",
+       "text": "None; they apply only to blood"
+      },
+      {
+       "key": "d",
+       "text": "Tears only"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 19 answer key, question 15",
+     "supplementary": true
+    },
+    {
+     "id": "ch19-s06",
+     "number": 106,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which of the following are examples of protective barriers used in standard precautions?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Name badges"
+      },
+      {
+       "key": "b",
+       "text": "Sterile water"
+      },
+      {
+       "key": "c",
+       "text": "Hand lotion and lip balm"
+      },
+      {
+       "key": "d",
+       "text": "Gloves, masks, gowns, goggles, aprons and face shields"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 19 answer key, question 18",
+     "supplementary": true
+    },
+    {
+     "id": "ch19-s07",
+     "number": 107,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Standard precautions reduce the risk of transmission of microorganisms and disease via the hands of healthcare workers through the consistent use of",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "air fresheners"
+      },
+      {
+       "key": "b",
+       "text": "antibiotics"
+      },
+      {
+       "key": "c",
+       "text": "warm water only"
+      },
+      {
+       "key": "d",
+       "text": "handwashing and protective barriers"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 19 answer key, question 14",
+     "supplementary": true
     }
    ],
    "source": [
@@ -7494,9 +9772,18 @@
      "number": 2,
      "section": null,
      "context": "Use the following case report to answer questions 1 through 11.\nB.J. is a 3-day-old, 2,000 g full-term male newborn who has been admitted to the neona-\ntal intensive care unit with fever, seizures, and feeding intolerance. An examination reveals\ntachycardia, hypotension, tachypnea, and a temperature of 41.2°C (106°F). The patient is also\nexhibiting clonic twitching of the hands, abnormal ocular movements, and periodic pedaling\nmovements of the feet. Laboratory tests reveal an elevated white blood cell count. B.J.’s phy-\nsician suspects bacterial meningitis and orders blood and cerebral spinal fluid (CSF) cultures.\nB.J.’s physician wishes to begin empiric antibiotic therapy while awaiting the results of the\ncultures and orders the following:\nGentamicin 3 mg/kg/dose IV q 24 hr\nAmpicillin 100 mg/kg/day IV given in divided doses q 12 hr",
-     "stem": "The pharmacy stocks 125 mg vials of ampicillin sodium. The manufacturer’s package insert states that for direct intravenous use, 125 mg vials may be reconstituted with 5 mL of water for injection or bacteriostatic water for injection to yield a 25 mg /mL solution. a) Which diluent would be best for reconstituting ampicillian for use in this patient? b) How many milliliters of this ampicillin solution are needed for one dose?",
+     "stem": "The pharmacy stocks 125 mg vials of ampicillin sodium. The manufacturer’s package insert states that for direct intravenous use, 125 mg vials may be reconstituted with 5 mL of water for injection or bacteriostatic water for injection to yield a 25 mg /mL solution.",
      "type": "short",
-     "options": null,
+     "options": [
+      {
+       "key": "a",
+       "text": "Which diluent would be best for reconstituting ampicillian for use in this patient?"
+      },
+      {
+       "key": "b",
+       "text": "How many milliliters of this ampicillin solution are needed for one dose?"
+      }
+     ],
      "answer": "a. Sterile water for injection should be used. Bacteriostatic water for injection contains preservatives (e.g., benzyl alcohol) which may be harmful to neonates and infants. b. 4 mL",
      "explanation": null
     },
@@ -7518,9 +9805,22 @@
      "number": 4,
      "section": null,
      "context": "Use the following case report to answer questions 1 through 11.\nB.J. is a 3-day-old, 2,000 g full-term male newborn who has been admitted to the neona-\ntal intensive care unit with fever, seizures, and feeding intolerance. An examination reveals\ntachycardia, hypotension, tachypnea, and a temperature of 41.2°C (106°F). The patient is also\nexhibiting clonic twitching of the hands, abnormal ocular movements, and periodic pedaling\nmovements of the feet. Laboratory tests reveal an elevated white blood cell count. B.J.’s phy-\nsician suspects bacterial meningitis and orders blood and cerebral spinal fluid (CSF) cultures.\nB.J.’s physician wishes to begin empiric antibiotic therapy while awaiting the results of the\ncultures and orders the following:\nGentamicin 3 mg/kg/dose IV q 24 hr\nAmpicillin 100 mg/kg/day IV given in divided doses q 12 hr",
-     "stem": "The pharmacy stocks two concentrations of gentamicin sulfate injection—10 mg/mL and 40 mg/mL. a) Which concentration is most appropriate for preparing gentamicin doses for this\npatient? b) How many milliliters of gentamicin will be needed to prepare one dose? c) What syringe size is most appropriate for measuring this dose?",
+     "stem": "The pharmacy stocks two concentrations of gentamicin sulfate injection—10 mg/mL and 40 mg/mL.",
      "type": "short",
-     "options": null,
+     "options": [
+      {
+       "key": "a",
+       "text": "Which concentration is most appropriate for preparing gentamicin doses for this patient?"
+      },
+      {
+       "key": "b",
+       "text": "How many milliliters of gentamicin will be needed to prepare one dose?"
+      },
+      {
+       "key": "c",
+       "text": "What syringe size is most appropriate for measuring this dose?"
+      }
+     ],
      "answer": "a. 10 mg/mL b. 0.6 mL c. 1 mL syringe with graduations of 0.1 mL. In general, the minimum volume that can be accurately measured is one-tenth of the total volume of the syringe.",
      "explanation": null
     },
@@ -7828,9 +10128,21 @@
      "number": 15,
      "section": null,
      "context": "Use the following case report to answer questions 12 through 17.\nS.M. is a 7-month-old (6 kg) female with a history of prematurity (born at 27 weeks’ gestation), respiratory distress syndrome (RDS), and bronchopulmonary dysplasia (BPD).\nHer current medications are as follows:\nHydrochlorothiazide/spironolactone suspension\nAlbuterol, ipratropium, and flunisolide by inhalation\nMultivitamins with iron\nIn the last 24 hours she has had increasing shortness of breath, coughing, and fever. She has been admitted with a diagnosis of pneumonia and empiric antibiotic therapy has been instituted.",
-     "stem": "Theophylline has also been ordered for S.M.’s respiratory symptoms as follows: Theophylline 5 mg/kg PO × one dose (loading dose), then 16 mg PO q 6 hr (maintenance dose). Theophylline is available as an oral solution (80 mg/15 mL). a) How many milliliters are needed for this patient’s loading dose? b) How many milliliters are needed for a maintenance dose? c) Which of the following is most appropriate for measuring and administering the the-\nophylline oral liquid?",
+     "stem": "Theophylline has also been ordered for S.M.’s respiratory symptoms as follows: Theophylline 5 mg/kg PO × one dose (loading dose), then 16 mg PO q 6 hr (maintenance dose). Theophylline is available as an oral solution (80 mg/15 mL).",
      "type": "short",
      "options": [
+      {
+       "key": "a",
+       "text": "How many milliliters are needed for this patient’s loading dose?"
+      },
+      {
+       "key": "b",
+       "text": "How many milliliters are needed for a maintenance dose?"
+      },
+      {
+       "key": "c",
+       "text": "Which of the following is most appropriate for measuring and administering the theophylline oral liquid?"
+      },
       {
        "key": "a",
        "text": "an oral syringe"
@@ -7860,9 +10172,13 @@
      "number": 16,
      "section": null,
      "context": "Use the following case report to answer questions 12 through 17.\nS.M. is a 7-month-old (6 kg) female with a history of prematurity (born at 27 weeks’ gestation), respiratory distress syndrome (RDS), and bronchopulmonary dysplasia (BPD).\nHer current medications are as follows:\nHydrochlorothiazide/spironolactone suspension\nAlbuterol, ipratropium, and flunisolide by inhalation\nMultivitamins with iron\nIn the last 24 hours she has had increasing shortness of breath, coughing, and fever. She has been admitted with a diagnosis of pneumonia and empiric antibiotic therapy has been instituted.",
-     "stem": "The theophylline oral liquid preparation stocked by the pharmacy is a hyperosmolar formulation that has an osmolality of 1950 mOsm/kg. a) Administration of hyperosmolar medication formulations to neonates and infants has\nbeen associated with which of the following adverse effects?",
+     "stem": "The theophylline oral liquid preparation stocked by the pharmacy is a hyperosmolar formulation that has an osmolality of 1950 mOsm/kg.",
      "type": "short",
      "options": [
+      {
+       "key": "a",
+       "text": "Administration of hyperosmolar medication formulations to neonates and infants has been associated with which of the following adverse effects?"
+      },
       {
        "key": "a",
        "text": "necrotizing enterocolitis"
@@ -7882,6 +10198,10 @@
       {
        "key": "e",
        "text": "a, b, and c"
+      },
+      {
+       "key": "b",
+       "text": "How can the adverse effects of hyperosmolar medication formulations be minimized or avoided?"
       }
      ],
      "answer": "a. d b. Adverse effects of hyperosmolar medications can be minimized or avoided by diluting the medication formulation.",
@@ -7892,19 +10212,8 @@
      "number": 17,
      "section": null,
      "context": "Use the following case report to answer questions 12 through 17.\nS.M. is a 7-month-old (6 kg) female with a history of prematurity (born at 27 weeks’ gestation), respiratory distress syndrome (RDS), and bronchopulmonary dysplasia (BPD).\nHer current medications are as follows:\nHydrochlorothiazide/spironolactone suspension\nAlbuterol, ipratropium, and flunisolide by inhalation\nMultivitamins with iron\nIn the last 24 hours she has had increasing shortness of breath, coughing, and fever. She has been admitted with a diagnosis of pneumonia and empiric antibiotic therapy has been instituted.",
-     "stem": "b) How can the adverse effects of hyperosmolar medication formulations be minimized\nor avoided?",
-     "type": "short",
-     "options": null,
-     "answer": "e",
-     "explanation": null
-    },
-    {
-     "id": "ch21-q18",
-     "number": 18,
-     "section": null,
-     "context": "17. S.M.’s physician has ordered acetaminophen for fever. Which of the following products\nwould be most appropriate for this patient?\na. acetaminophen caplets\nb. acetaminophen chewable tablets\nc. acetaminophen oral liquid\nd. acetaminophen rectal suppositories\ne. c or d\nUse the following case report to answer questions 18 and 19.\nA 2-day-old newborn weighing 6.6 lb. has been diagnosed with meningitis. The physician has prescribed cefotaxime 50 mg/kg IV q 12 hr and ampicillin IV.",
-     "stem": "How many milligrams of cefotaxime are needed for one dose?",
-     "type": "short",
+     "stem": "S.M.’s physician has ordered acetaminophen for fever. Which of the following products would be most appropriate for this patient?",
+     "type": "mcq",
      "options": [
       {
        "key": "a",
@@ -7927,14 +10236,27 @@
        "text": "c or d"
       }
      ],
+     "answer": "e",
+     "explanation": null
+    },
+    {
+     "id": "ch21-q18",
+     "number": 18,
+     "section": null,
+     "context": "Use the following case report to answer questions 18 and 19.\nA 2-day-old newborn weighing 6.6 lb. has been diagnosed with meningitis. The physician has prescribed cefotaxime 50 mg/kg IV q 12 hr and ampicillin IV.",
+     "stem": "How many milligrams of cefotaxime are needed for one dose?",
+     "type": "numeric",
+     "options": null,
      "answer": "150 mg",
+     "value": 150.0,
+     "unit": "mg",
      "explanation": null
     },
     {
      "id": "ch21-q19",
      "number": 19,
      "section": null,
-     "context": "17. S.M.’s physician has ordered acetaminophen for fever. Which of the following products\nwould be most appropriate for this patient?\na. acetaminophen caplets\nb. acetaminophen chewable tablets\nc. acetaminophen oral liquid\nd. acetaminophen rectal suppositories\ne. c or d\nUse the following case report to answer questions 18 and 19.\nA 2-day-old newborn weighing 6.6 lb. has been diagnosed with meningitis. The physician has prescribed cefotaxime 50 mg/kg IV q 12 hr and ampicillin IV.",
+     "context": "Use the following case report to answer questions 18 and 19.\nA 2-day-old newborn weighing 6.6 lb. has been diagnosed with meningitis. The physician has prescribed cefotaxime 50 mg/kg IV q 12 hr and ampicillin IV.",
      "stem": "The pharmacy stocks 1 g vials of cefotaxime. The manufacturer’s package insert states that 1 g may be reconstituted with 10 mL of sterile water for injection to yield 10.4 mL of a 95 mg/mL solution.",
      "type": "short",
      "options": [
@@ -9171,9 +11493,18 @@
      "number": 1,
      "section": null,
      "context": "Use the following case report to answer questions 1 through 4.\nH.K. is a 50-year-old female admitted to the ED following a stroke. Both left extremities are flaccid and speech is slurred. She complains of headache and blurred vision.\nMedical history\nObesity, hypertension, tobacco use (cigarettes) 20+ years\nOther findings\nBlood pressure: 180/115 mm Hg\nHeart rate: 105 bpm\nRespirations: 25 breaths/min\nTemperature: 98.8°F\nHeight/weight: 5 ft. 3 in., 190 lb.\nAllergies: Penicillin\nLaboratory results\nSodium 141 mEq/L (nl = 138–145 mEq/L)\nPotassium 4.8 mEq/L (nl = 3.5–5.0 mEq/L)\nChloride 103 mEq/L (nl = 96–106 mEq/L)\nBUN 20 mg/dL (nl = 8–18 mg/dL)\nSerum creatinine 1.1 mg/dL (nl = 0.6–1.3 mg/dL)\nGlucose 230 mg/dL (nl = 70–110 mg/dL)\nTotal cholesterol 240 mg/dL (desirable = <200 mg/dL)\nHDL 36 mg/dL (desirable = >40 mg/dL)\nLDL 190 mg/dL (desirable = <130 mg/dL)\nTriglycerides 180 mg/dL (nl = <150 mg/dL)\nLiver function tests within normal limits\nHemoglobin 12.5 g/dL (nl = 12.1–15.1 g/dL)\nHematocrit 38% (nl = 36% to 44%)\nPT 12 seconds (nl = 11–13 seconds)\nPTT 26 seconds (nl = 25–35 seconds)\nHome medications\nHydrochlorothiazide 25 mg PO daily\nIbuprofen 200 mg PO prn headache\nChinese herbal weight loss supplement (label on bottle lists many herbs\nincluding ma huang [ephedra] and gan cao [licorice]) one capsule tid before meals",
-     "stem": "Labetalol 20 mg IV is given to lower H.K.’s elevated blood pressure. The physician wishes to begin thrombolytic therapy with alteplase 0.9 mg/kg IV. Ten percent of the dose is to be given as an IV bolus given over 1 minute, followed by the remainder administered over 60 minutes. The maximum total dose is not to exceed 90 mg. a) How many milligrams of alteplase are needed for the bolus dose? b) How many milligrams of alteplase are needed for the infusion following the bolus dose?",
+     "stem": "Labetalol 20 mg IV is given to lower H.K.’s elevated blood pressure. The physician wishes to begin thrombolytic therapy with alteplase 0.9 mg/kg IV. Ten percent of the dose is to be given as an IV bolus given over 1 minute, followed by the remainder administered over 60 minutes. The maximum total dose is not to exceed 90 mg.",
      "type": "short",
-     "options": null,
+     "options": [
+      {
+       "key": "a",
+       "text": "How many milligrams of alteplase are needed for the bolus dose?"
+      },
+      {
+       "key": "b",
+       "text": "How many milligrams of alteplase are needed for the infusion following the bolus dose?"
+      }
+     ],
      "answer": "a) 7.8 mg IV bolus b) 69.8 mg IV infusion",
      "explanation": null
     },
@@ -18004,6 +20335,267 @@
      "options": null,
      "answer": "Cough syrup—The patient may be experiencing cough that is a side effect of the lisinopril. Ibuprofen—May decrease the efficacy of the lisinopril and the hydrochlorothiazide and increase risk of nephrotoxicity.",
      "explanation": null
+    },
+    {
+     "id": "ch32-s01",
+     "number": 101,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which of the following is a benefit of patient counseling?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "More adverse drug effects"
+      },
+      {
+       "key": "b",
+       "text": "Improved adherence"
+      },
+      {
+       "key": "c",
+       "text": "Less patient participation in disease management"
+      },
+      {
+       "key": "d",
+       "text": "Increased readmissions"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 32 answer key, question 1",
+     "supplementary": true
+    },
+    {
+     "id": "ch32-s02",
+     "number": 102,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "An open-ended question is one that",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "is asked only at the end of counseling"
+      },
+      {
+       "key": "b",
+       "text": "is written on the prescription label"
+      },
+      {
+       "key": "c",
+       "text": "can be answered with \"yes\" or \"no\""
+      },
+      {
+       "key": "d",
+       "text": "requires more than a \"yes\" or \"no\" answer"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 32 answer key, question 4",
+     "supplementary": true
+    },
+    {
+     "id": "ch32-s03",
+     "number": 103,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which technique may be used to assess the effectiveness of patient counseling?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Asking the patient to repeat instructions or demonstrate techniques"
+      },
+      {
+       "key": "b",
+       "text": "Avoiding questions to save time"
+      },
+      {
+       "key": "c",
+       "text": "Speaking faster to cover more information"
+      },
+      {
+       "key": "d",
+       "text": "Giving only written leaflets"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 32 answer key, question 5",
+     "supplementary": true
+    },
+    {
+     "id": "ch32-s04",
+     "number": 104,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which of the following is an environmental barrier to patient counseling?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Adequate lighting"
+      },
+      {
+       "key": "b",
+       "text": "Lack of privacy"
+      },
+      {
+       "key": "c",
+       "text": "A private counseling room"
+      },
+      {
+       "key": "d",
+       "text": "A quiet area"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 32 answer key, question 6",
+     "supplementary": true
+    },
+    {
+     "id": "ch32-s05",
+     "number": 105,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which of the following is also listed as an environmental barrier?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Printed materials in the patient's language"
+      },
+      {
+       "key": "b",
+       "text": "Seating for the patient"
+      },
+      {
+       "key": "c",
+       "text": "A low counter"
+      },
+      {
+       "key": "d",
+       "text": "Glass partitions between patients and pharmacists and high counter tops"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 32 answer key, question 6",
+     "supplementary": true
+    },
+    {
+     "id": "ch32-s06",
+     "number": 106,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which content area should be discussed during patient education?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "The prescriber's home address"
+      },
+      {
+       "key": "b",
+       "text": "The pharmacy's purchase price"
+      },
+      {
+       "key": "c",
+       "text": "What to do if a dose is missed"
+      },
+      {
+       "key": "d",
+       "text": "Other patients' medications"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 32 answer key, question 7",
+     "supplementary": true
+    },
+    {
+     "id": "ch32-s07",
+     "number": 107,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "A possible strategy for counseling a patient with a language barrier is to",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "offer instructional materials and labeling in the patient's language and provide an interpreter"
+      },
+      {
+       "key": "b",
+       "text": "give only the written label"
+      },
+      {
+       "key": "c",
+       "text": "speak louder"
+      },
+      {
+       "key": "d",
+       "text": "skip counseling"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 32 answer key, question 12",
+     "supplementary": true
+    },
+    {
+     "id": "ch32-s08",
+     "number": 108,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which is an example of a strategy for managing nonadherence with a complex regimen?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Add more medications"
+      },
+      {
+       "key": "b",
+       "text": "Stop all medications"
+      },
+      {
+       "key": "c",
+       "text": "Simplify the regimen, for example with combination products where appropriate, and educate the patient"
+      },
+      {
+       "key": "d",
+       "text": "Avoid discussing side effects"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 32 answer key, question 14",
+     "supplementary": true
+    },
+    {
+     "id": "ch32-s09",
+     "number": 109,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Medications delivered by metered-dose inhaler (MDI) require",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "refrigeration"
+      },
+      {
+       "key": "b",
+       "text": "no counseling"
+      },
+      {
+       "key": "c",
+       "text": "demonstration of special administration techniques"
+      },
+      {
+       "key": "d",
+       "text": "crushing before use"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 32 answer key, question 10",
+     "supplementary": true
     }
    ],
    "source": [
@@ -18874,6 +21466,209 @@
      ],
      "answer": "d",
      "explanation": null
+    },
+    {
+     "id": "ch33-s01",
+     "number": 101,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Adverse drug reactions are reported to the Food and Drug Administration through",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "the DEA Form-222"
+      },
+      {
+       "key": "b",
+       "text": "the MedWatch reporting program"
+      },
+      {
+       "key": "c",
+       "text": "the hospital billing office"
+      },
+      {
+       "key": "d",
+       "text": "the poison control center"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 33 answer key, question 2",
+     "supplementary": true
+    },
+    {
+     "id": "ch33-s02",
+     "number": 102,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which of the following may indicate an adverse drug reaction?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "A stable serum creatinine"
+      },
+      {
+       "key": "b",
+       "text": "A refilled prescription"
+      },
+      {
+       "key": "c",
+       "text": "Rash, hives or itching"
+      },
+      {
+       "key": "d",
+       "text": "A normal blood pressure"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 33 answer key, question 3",
+     "supplementary": true
+    },
+    {
+     "id": "ch33-s03",
+     "number": 103,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which of the following is a risk factor that increases a patient's potential for an adverse drug reaction?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Polypharmacy"
+      },
+      {
+       "key": "b",
+       "text": "Normal renal and hepatic function"
+      },
+      {
+       "key": "c",
+       "text": "Taking a single medication"
+      },
+      {
+       "key": "d",
+       "text": "Being a healthy young adult with no allergies"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 33 answer key, question 4",
+     "supplementary": true
+    },
+    {
+     "id": "ch33-s04",
+     "number": 104,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which class of medications is listed as having an increased potential for causing adverse drug reactions?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Normal saline flushes"
+      },
+      {
+       "key": "b",
+       "text": "Sterile water"
+      },
+      {
+       "key": "c",
+       "text": "Vitamins"
+      },
+      {
+       "key": "d",
+       "text": "Anticoagulants and thrombolytics"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 33 answer key, question 5",
+     "supplementary": true
+    },
+    {
+     "id": "ch33-s05",
+     "number": 105,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which method can be used to detect adverse drug reactions concurrently?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Checking the purchase invoices"
+      },
+      {
+       "key": "b",
+       "text": "Waiting for annual audits"
+      },
+      {
+       "key": "c",
+       "text": "Laboratory data screening and monitoring for alerting orders"
+      },
+      {
+       "key": "d",
+       "text": "Reviewing records only after discharge"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 33 answer key, question 7",
+     "supplementary": true
+    },
+    {
+     "id": "ch33-s06",
+     "number": 106,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "A disadvantage of a retrospective surveillance system for adverse drug reactions is",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "it prevents all reactions"
+      },
+      {
+       "key": "b",
+       "text": "it requires no documentation"
+      },
+      {
+       "key": "c",
+       "text": "it allows immediate intervention"
+      },
+      {
+       "key": "d",
+       "text": "the inability to intervene in a timely manner"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 33 answer key, question 8",
+     "supplementary": true
+    },
+    {
+     "id": "ch33-s07",
+     "number": 107,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which of the following is also a recognized disadvantage of retrospective surveillance?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "It is performed while the patient is receiving the drug"
+      },
+      {
+       "key": "b",
+       "text": "Inadequate documentation of events on patient medical records"
+      },
+      {
+       "key": "c",
+       "text": "It detects reactions before they occur"
+      },
+      {
+       "key": "d",
+       "text": "It replaces spontaneous reporting"
+      }
+     ],
+     "answer": "b",
+     "explanation": "Source: Ch 33 answer key, question 8",
+     "supplementary": true
     }
    ],
    "source": [
@@ -27316,6 +30111,238 @@
      ],
      "answer": "d",
      "explanation": null
+    },
+    {
+     "id": "ch39-s01",
+     "number": 101,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "A desirable property of repackaging materials is that they",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "do not absorb, adsorb or chemically react with the medication"
+      },
+      {
+       "key": "b",
+       "text": "deteriorate during the shelf life of the medication"
+      },
+      {
+       "key": "c",
+       "text": "allow moisture and air to reach the medication"
+      },
+      {
+       "key": "d",
+       "text": "hide evidence of entry"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 39 answer key, question 1",
+     "supplementary": true
+    },
+    {
+     "id": "ch39-s02",
+     "number": 102,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which factor must be considered when determining beyond-use dates for repackaged medications?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Conditions under which the medication will be stored"
+      },
+      {
+       "key": "b",
+       "text": "The day of the week"
+      },
+      {
+       "key": "c",
+       "text": "The name of the repackaging operator"
+      },
+      {
+       "key": "d",
+       "text": "The color of the label"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 39 answer key, question 2",
+     "supplementary": true
+    },
+    {
+     "id": "ch39-s03",
+     "number": 103,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Repackaging equipment should be cleaned and inspected",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "only when a new operator starts"
+      },
+      {
+       "key": "b",
+       "text": "only when it breaks"
+      },
+      {
+       "key": "c",
+       "text": "before and after each repackaging run and as recommended by the manufacturer"
+      },
+      {
+       "key": "d",
+       "text": "once a year"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 39 answer key, question 4",
+     "supplementary": true
+    },
+    {
+     "id": "ch39-s04",
+     "number": 104,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Oral syringes should be labeled",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "\"For Oral Use Only\""
+      },
+      {
+       "key": "b",
+       "text": "with no special label"
+      },
+      {
+       "key": "c",
+       "text": "\"Shake Well\" only"
+      },
+      {
+       "key": "d",
+       "text": "\"For IV Use\""
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 39 answer key, question 7",
+     "supplementary": true
+    },
+    {
+     "id": "ch39-s05",
+     "number": 105,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Personal protective equipment is worn during repackaging to",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "prevent microbial contamination of repackaged medications and protect personnel from unwanted exposure"
+      },
+      {
+       "key": "b",
+       "text": "replace the need for labels"
+      },
+      {
+       "key": "c",
+       "text": "speed up the process"
+      },
+      {
+       "key": "d",
+       "text": "identify the operator"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 39 answer key, question 8",
+     "supplementary": true
+    },
+    {
+     "id": "ch39-s06",
+     "number": 106,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which is a safe practice when designing medication labels?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Use trailing zeros after a decimal point"
+      },
+      {
+       "key": "b",
+       "text": "Abbreviate medication names"
+      },
+      {
+       "key": "c",
+       "text": "Place a zero in front of a leading decimal point"
+      },
+      {
+       "key": "d",
+       "text": "Use apothecary units"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 39 answer key, question 6",
+     "supplementary": true
+    },
+    {
+     "id": "ch39-s07",
+     "number": 107,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which item should be recorded on a repackaging control log?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "The control (lot) number and expiration date of the original container"
+      },
+      {
+       "key": "b",
+       "text": "The patient's diagnosis"
+      },
+      {
+       "key": "c",
+       "text": "The weather"
+      },
+      {
+       "key": "d",
+       "text": "The prescriber's phone number"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 39 answer key, question 9",
+     "supplementary": true
+    },
+    {
+     "id": "ch39-s08",
+     "number": 108,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "A repackaged metoclopramide label lists the drug name, strength, manufacturer and expiration date. Which required information is missing?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Nothing is missing"
+      },
+      {
+       "key": "b",
+       "text": "The patient's room number"
+      },
+      {
+       "key": "c",
+       "text": "The pharmacy's address"
+      },
+      {
+       "key": "d",
+       "text": "Lot number and total contents of the package (e.g., \"Delivers 10 mg in 10 mL\")"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 39 answer key, question 5",
+     "supplementary": true
     }
    ],
    "source": [
@@ -30451,6 +33478,93 @@
      ],
      "answer": "a",
      "explanation": null
+    },
+    {
+     "id": "ch41-s01",
+     "number": 101,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Internal and external medications in a medication area must be",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "stored together if both are tablets"
+      },
+      {
+       "key": "b",
+       "text": "stored in the same drawer"
+      },
+      {
+       "key": "c",
+       "text": "stored together alphabetically"
+      },
+      {
+       "key": "d",
+       "text": "stored separately"
+      }
+     ],
+     "answer": "d",
+     "explanation": "Source: Ch 41 answer key, question 7",
+     "supplementary": true
+    },
+    {
+     "id": "ch41-s02",
+     "number": 102,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Food and nondrug items in medication refrigerators",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "should not be stored in the same refrigerator as medications"
+      },
+      {
+       "key": "b",
+       "text": "may be stored if labeled"
+      },
+      {
+       "key": "c",
+       "text": "may be stored on the bottom shelf"
+      },
+      {
+       "key": "d",
+       "text": "may be stored overnight only"
+      }
+     ],
+     "answer": "a",
+     "explanation": "Source: Ch 41 answer key, question 8",
+     "supplementary": true
+    },
+    {
+     "id": "ch41-s03",
+     "number": 103,
+     "section": "Supplementary review",
+     "context": null,
+     "stem": "Which of the following makes a medication unusable?",
+     "type": "mcq",
+     "options": [
+      {
+       "key": "a",
+       "text": "Stored in its original container"
+      },
+      {
+       "key": "b",
+       "text": "Having a lot number on the label"
+      },
+      {
+       "key": "c",
+       "text": "Expired, recalled, contaminated, deteriorated, unlabeled or mislabeled, or damaged"
+      },
+      {
+       "key": "d",
+       "text": "Being within its beyond-use date"
+      }
+     ],
+     "answer": "c",
+     "explanation": "Source: Ch 41 answer key, question 12",
+     "supplementary": true
     }
    ],
    "source": [

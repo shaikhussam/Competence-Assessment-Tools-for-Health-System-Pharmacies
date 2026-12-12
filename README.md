@@ -26,13 +26,17 @@ A web application for **pharmacy staff only** that turns the ASHP *Competence As
 |---|---|
 | Modules | 33 (chapters 1–2, 10–11, 13–41; chapter 9 orientation form and the chapter 12 fragment are left out) |
 | Slides | 764 across all modules |
-| Scored questions | 384 (350 multiple choice, 10 true/false, 24 single-value calculations) in 26 modules |
-| Self-review questions | 124 short-answer items shown with the model answer, not scored |
+| Scored questions | 492 across **all 33 modules** (every chapter has a scored quiz): 388 from the book's written tests (353 multiple choice, 10 true/false, 25 single-value calculations) plus 104 supplementary multiple-choice questions |
+| Self-review questions | 120 short-answer items shown with the model answer, not scored |
 | Left out | Questions the answer key marks as facility-specific |
+
+**Supplementary questions** (`content/supplementary_questions.json`) cover chapters whose written test had few or no scorable items (chapters 1, 2, 14–19, 32, 33, 39, 41). Each correct answer is taken from that chapter's study guide, competence checklist or answer key, and the result page cites the source. They are labelled "Supplementary" in Admin → Modules → Questions and can be edited or hidden there.
+
+One typo in the source is corrected: chapter 18, question 2, option d is printed as "a and d" and is shown as "a and b" to match the answer key.
 
 Facility placeholders in the book such as "(insert name of facility)" are replaced with the facility name from Settings; other placeholders such as "(insert location)" are highlighted as **local policy** so staff follow the department's own procedures.
 
-Chapter 26 (Oncology Patients) is only partly present in the repository (test pages 318–319 and the answer key), so it has questions 4–13 and no slides. Add the missing pages and re-run the extractor to complete it.
+Chapter 26 (Oncology Patients) is only partly present in the repository (test pages 318–319 and the answer key), so its quiz has the 9 scorable questions from those pages and there are no slides. Add the missing pages and re-run the extractor to complete it.
 
 To regenerate content after adding or replacing PDFs:
 

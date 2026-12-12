@@ -11,7 +11,7 @@
       <td><%= { mcq: 'MCQ', tf: 'T/F', numeric: 'Calc', short: 'Short' }[x.type] %></td>
       <td><%= x.stem.length > 140 ? x.stem.slice(0, 140) + '…' : x.stem %></td>
       <td><%= x.answer.length > 60 ? x.answer.slice(0, 60) + '…' : x.answer %></td>
-      <td><%= x.custom ? 'Custom' : 'Book' %></td>
+      <td><%= x.custom ? 'Custom' : (/-s\d+$/.test(x.id) ? 'Supplementary' : 'Book test') %></td>
       <td><%= x.active ? 'Active' : 'Hidden' %></td>
       <td class="nowrap"><a href="/admin/questions/<%= x.id %>">Edit</a>
         <form method="post" action="/admin/questions/<%= x.id %>" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="action" value="toggle"><button class="link"><%= x.active ? 'Hide' : 'Restore' %></button></form></td>
