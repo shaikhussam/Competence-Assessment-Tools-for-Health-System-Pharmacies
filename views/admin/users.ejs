@@ -1,0 +1,47 @@
+<%- include('../partials/head') %>
+<h1>Users</h1>
+<form class="searchbar" method="get" action="/admin/users">
+  <input type="search" name="q" value="<%= term %>" placeholder="Search name, email, employee ID, designation">
+  <button class="btn">Search</button>
+</form>
+<table class="table">
+  <thead><tr><th>Name</th><th>Email</th><th>Employee ID</th><th>Designation</th><th>Role</th><th>Passed</th><th>Attempts</th><th>Last login</th><th>Status</th></tr></thead>
+  <tbody>
+  <% users.forEach(function(u) { %>
+    <tr class="<%= u.active ? '' : 'inactive' %>"><td><a href="/admin/users/<%= u.id %>"><%= u.name %></a></td><td><%= u.email %></td><td><%= u.employee_id || '' %></td>
+      <td><%= u.designation || '' %></td><td><%= u.role === 'admin' ? 'Admin' : 'Staff' %></td><td><%= u.passed %></td><td><%= u.attempts %></td>
+      <td><%= fmtDate(u.last_login) %></td><td><%= u.active ? 'Active' : 'Inactive' %></td></tr>
+  <% }) %>
+  </tbody>
+</table>
+<div class="two-col">
+  <section class="card" id="add">
+    <h2>Add a user</h2>
+    <form method="post" action="/admin/users" class="stack">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label>Full name<input name="name" required></label>
+      <label>Email (used to sign in)<input type="email" name="email" required></label>
+      <div class="row">
+        <label>Employee ID<input name="employee_id"></label>
+        <label>Designation<select name="designation"><% designations.forEach(function(d){ %><option><%= d %></option><% }) %></select></label>
+      </div>
+      <div class="row">
+        <label>Department / area<input name="department" placeholder="e.g. Inpatient pharmacy"></label>
+        <label>Role<select name="role"><option value="staff">Staff (learner)</option><option value="admin">Admin</option></select></label>
+      </div>
+      <label>Temporary password (8+ characters)<input name="password" minlength="8" required autocomplete="new-password"></label>
+      <button class="btn primary">Create user</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Bulk import staff</h2>
+    <p class="muted small">One person per line: <code>name,email,employee_id,designation,department</code>. Everyone gets the same temporary password and must change it at first sign-in.</p>
+    <form method="post" action="/admin/users/import" class="stack">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <textarea name="csv" rows="8" placeholder="Ayesha Khan,ayesha.khan@example.org,PH-102,Pharmacist,Inpatient&#10;Bilal Ahmed,bilal.ahmed@example.org,PT-221,Pharmacy Technician,IV room"></textarea>
+      <label>Temporary password<input name="password" minlength="8" required autocomplete="new-password"></label>
+      <button class="btn">Import</button>
+    </form>
+  </section>
+</div>
+<%- include('../partials/foot') %>

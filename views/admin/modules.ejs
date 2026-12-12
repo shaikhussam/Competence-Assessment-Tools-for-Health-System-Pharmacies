@@ -1,0 +1,27 @@
+<%- include('../partials/head') %>
+<h1>Modules</h1>
+<p class="muted">Each module is one chapter of the source book. Leave the pass mark blank to use the global pass mark (<%= settings.pass_mark %>%).</p>
+<table class="table">
+  <thead><tr><th>Ch</th><th>Title</th><th>Section</th><th>Slides</th><th>Questions (scored / all)</th><th>Checklist</th><th>Pass mark</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  <% modules.forEach(function(m) { %>
+    <tr class="<%= m.active ? '' : 'inactive' %>">
+      <td><%= m.chapter %></td>
+      <td colspan="1"><form id="f-<%= m.id %>" method="post" action="/admin/modules/<%= m.id %>"><input type="hidden" name="_csrf" value="<%= csrf %>"><input name="title" value="<%= m.title %>" class="wide"></form></td>
+      <td class="small"><%= m.section %></td>
+      <td><a href="/modules/<%= m.id %>/slides" target="_blank" rel="noopener"><%= m.slides.length %></a></td>
+      <td><a href="/admin/modules/<%= m.id %>/questions"><%= m.graded %> / <%= m.qtotal %></a></td>
+      <td><%= m.checklist.length %></td>
+      <td><input form="f-<%= m.id %>" name="pass_mark" type="number" min="0" max="100" value="<%= m.pass_mark ?? '' %>" placeholder="<%= settings.pass_mark %>" class="tiny"></td>
+      <td><select form="f-<%= m.id %>" name="active"><option value="1" <%= m.active ? 'selected' : '' %>>Active</option><option value="0" <%= m.active ? '' : 'selected' %>>Hidden</option></select></td>
+      <td><button form="f-<%= m.id %>" class="btn small">Save</button></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<section class="card">
+  <h2>Refresh content from source</h2>
+  <p class="muted">Re-reads <code>content/modules.json</code> (generated from the chapter PDFs by <code>tools/extract_content.py</code>). Slides, checklists and source questions are updated; custom or edited questions, pass marks, module visibility and all staff results are kept.</p>
+  <form method="post" action="/admin/modules-import"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn">Refresh content</button></form>
+</section>
+<%- include('../partials/foot') %>

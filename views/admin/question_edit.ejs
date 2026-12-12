@@ -1,0 +1,14 @@
+<%- include('../partials/head') %>
+<p class="crumbs"><a href="/admin/modules">Modules</a> › <a href="/admin/modules/<%= m.id %>/questions"><%= m.title %></a> › Edit question</p>
+<h1>Edit question</h1>
+<form method="post" action="/admin/questions/<%= x.id %>" class="stack card">
+  <%- include('_qform', { x: x }) %>
+  <button class="btn primary">Save</button>
+</form>
+<% if (x.custom) { %>
+<form method="post" action="/admin/questions/<%= x.id %>" onsubmit="return confirm('Delete this question permanently?')">
+  <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="action" value="delete">
+  <button class="btn danger">Delete question</button>
+</form>
+<% } %>
+<%- include('../partials/foot') %>

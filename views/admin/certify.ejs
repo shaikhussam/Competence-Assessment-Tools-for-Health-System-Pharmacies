@@ -1,0 +1,26 @@
+<%- include('../partials/head') %>
+<p class="crumbs"><a href="/admin/users">Users</a> › <a href="/admin/users/<%= u.id %>"><%= u.name %></a> › Certify</p>
+<h1>Competence checklist</h1>
+<p><strong><%= m.title %></strong> (Chapter <%= m.chapter %>) · Staff member: <strong><%= u.name %></strong></p>
+<% if (last) { %><p class="muted">Last certified <%= fmtDate(last.certified_at) %>: <%= last.result === 'competent' ? 'Competent' : 'Not yet competent' %>. The form starts from that record.</p><% } %>
+<% if (!m.checklist.length) { %>
+  <p class="muted">This chapter has no knowledge and skills checklist.</p>
+<% } else { %>
+<form method="post" class="card">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <table class="table checklist-table">
+    <thead><tr><th>Knowledge and skills</th><th>Yes</th><th>No</th></tr></thead>
+    <tbody>
+    <% m.checklist.forEach(function(c, i) { const prev = last && last.items[i] ? last.items[i].met : null; %>
+      <tr><td><%- rich(c) %></td>
+        <td><input type="radio" name="item_<%= i %>" value="yes" required <%= prev === 'yes' ? 'checked' : '' %> aria-label="Yes"></td>
+        <td><input type="radio" name="item_<%= i %>" value="no" <%= prev === 'no' ? 'checked' : '' %> aria-label="No"></td></tr>
+    <% }) %>
+    </tbody>
+  </table>
+  <label>Comments / follow-up plan<textarea name="comments" rows="3"></textarea></label>
+  <p class="muted small">The result is “Competent” only when every item is marked Yes. Certified by <%= user.name %> on submission.</p>
+  <button class="btn primary">Save certification</button>
+</form>
+<% } %>
+<%- include('../partials/foot') %>

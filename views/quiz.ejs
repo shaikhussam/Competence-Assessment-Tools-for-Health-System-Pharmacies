@@ -1,0 +1,42 @@
+<%- include('partials/head') %>
+<p class="crumbs"><a href="/dashboard">My learning</a> › <a href="/modules/<%= m.id %>"><%= m.title %></a> › Quiz</p>
+<h1><%= m.title %> — quiz</h1>
+<% const scored = questions.filter(function(x){ return x.type !== 'short'; }); const short = questions.filter(function(x){ return x.type === 'short'; }); %>
+<p class="muted"><%= scored.length %> scored questions · pass mark <%= passMark %>%. Calculations are accepted within ±2% of the answer key; enter the number in the unit shown. Answer every question, then submit.</p>
+<form method="post" action="/modules/<%= m.id %>/quiz" id="quizForm" class="quiz">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <input type="hidden" name="attempt_id" value="<%= attemptId %>">
+  <% let lastCtx = null; let n = 0; %>
+  <% questions.forEach(function(x) { if (x.type === 'short') return; n++; %>
+    <% if (x.context && x.context !== lastCtx) { %><div class="case"><div class="case-label">Case / directions</div><%- rich(x.context) %></div><% } lastCtx = x.context; %>
+    <fieldset class="question" id="q-<%= x.id %>">
+      <legend><span class="qn"><%= n %>.</span> <%- rich(x.stem) %></legend>
+      <% if (x.type === 'mcq' || x.type === 'tf') { %>
+        <% x.options.forEach(function(o) { %>
+          <label class="opt"><input type="radio" name="q_<%= x.id %>" value="<%= o.key %>" required>
+            <% if (x.type === 'mcq') { %><b><%= o.key %>.</b> <% } %><%- rich(o.text) %></label>
+        <% }) %>
+      <% } else if (x.type === 'numeric') { %>
+        <label class="num-answer">Answer <input type="text" inputmode="decimal" name="q_<%= x.id %>" required autocomplete="off" pattern="[-0-9.,\s]+"> <span class="unit"><%= x.unit %></span></label>
+      <% } %>
+    </fieldset>
+  <% }) %>
+  <% if (short.length) { %>
+    <h2>Self-review questions (not scored)</h2>
+    <p class="muted">Write your answer if you like; the model answer from the source is shown after you submit.</p>
+    <% lastCtx = null; short.forEach(function(x, i) { %>
+      <% if (x.context && x.context !== lastCtx) { %><div class="case"><div class="case-label">Case / directions</div><%- rich(x.context) %></div><% } lastCtx = x.context; %>
+      <fieldset class="question short">
+        <legend><span class="qn">S<%= i + 1 %>.</span> <%- rich(x.stem) %></legend>
+        <% if (x.options) { %><ul class="plain"><% x.options.forEach(function(o){ %><li><b><%= o.key %>.</b> <%- rich(o.text) %></li><% }) %></ul><% } %>
+        <textarea name="q_<%= x.id %>" rows="2" maxlength="4000"></textarea>
+      </fieldset>
+    <% }) %>
+  <% } %>
+  <div class="submit-bar">
+    <span id="answered" class="muted"></span>
+    <button class="btn accent" id="submitBtn">Submit answers</button>
+  </div>
+</form>
+<script src="/js/quiz.js"></script>
+<%- include('partials/foot') %>

@@ -1,0 +1,15 @@
+<%- include('partials/head', { bodyClass: 'auth' }) %>
+<section class="auth-card">
+  <h1>Sign in</h1>
+  <p class="muted">Competency training and assessment for pharmacy staff of <%= settings.facility_name %>.</p>
+  <% if (error) { %><div class="flash error"><%= error %></div><% } %>
+  <form method="post" action="/login" class="stack">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <input type="hidden" name="next" value="<%= next %>">
+    <label>Email<input type="email" name="email" value="<%= email %>" required autofocus autocomplete="username"></label>
+    <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+    <button class="btn primary">Sign in</button>
+  </form>
+  <p class="muted small">Accounts are created by the pharmacy administrator. Contact your supervisor if you need access or a password reset.</p>
+</section>
+<%- include('partials/foot') %>

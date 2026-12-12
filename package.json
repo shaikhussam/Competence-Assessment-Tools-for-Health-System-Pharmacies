@@ -1,0 +1,24 @@
+{
+  "name": "ashp-competency-lms",
+  "version": "1.0.0",
+  "description": "Pharmacy staff competency learning and assessment app built from ASHP Competence Assessment Tools for Health-System Pharmacies",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js",
+    "extract": "python3 tools/extract_content.py"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "ejs": "^7.0.2",
+    "express": "^4.22.3",
+    "express-session": "^1.19.0"
+  }
+}

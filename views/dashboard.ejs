@@ -1,0 +1,44 @@
+<%- include('partials/head') %>
+<h1>Welcome, <%= user.name.split(' ')[0] %></h1>
+<div class="stats">
+  <div class="stat"><span class="num"><%= fmtPct(summary.overall) %></span><span>Overall score</span></div>
+  <div class="stat"><span class="num"><%= summary.passedCount %>/<%= summary.quizCount %></span><span>Modules passed</span></div>
+  <div class="stat"><span class="num"><%= summary.completion %>%</span><span>Completion</span>
+    <div class="bar"><i style="width:<%= summary.completion %>%"></i></div></div>
+  <div class="stat"><span class="num"><%= summary.readCount %></span><span>Presentations finished</span></div>
+</div>
+
+<% sections.forEach(function(sec) { %>
+<h2 class="section-title"><%= sec.name %></h2>
+<div class="grid">
+  <% sec.modules.forEach(function(m) { %>
+  <a class="module-card status-<%= m.status %>" href="/modules/<%= m.id %>">
+    <div class="mc-top"><span class="chap">Chapter <%= m.chapter %></span>
+      <span class="pill <%= m.status %>"><%= { passed: 'Passed', failed: 'Not passed yet', in_progress: 'In progress', not_started: 'Not started' }[m.status] %></span></div>
+    <h3><%= m.title %></h3>
+    <div class="mc-meta">
+      <span><%= m.slideCount > 1 ? m.slideCount + ' slides' : 'Assessment only' %></span>
+      <span><%= m.gradedCount ? m.gradedCount + ' quiz questions' : 'Reading only' %></span>
+      <% if (m.cert) { %><span class="<%= m.cert.result === 'competent' ? 'ok' : 'warn' %>">Checklist: <%= m.cert.result === 'competent' ? 'certified' : 'not yet' %></span><% } %>
+    </div>
+    <div class="bar small" title="Reading progress"><i style="width:<%= m.readPct %>%"></i></div>
+    <div class="mc-foot"><span>Read <%= m.readPct %>%</span><span>Best <%= fmtPct(m.best) %></span></div>
+  </a>
+  <% }) %>
+</div>
+<% }) %>
+
+<% if (recent.length) { %>
+<h2 class="section-title">Recent attempts</h2>
+<table class="table">
+  <thead><tr><th>Module</th><th>Date</th><th>Score</th><th>Result</th><th></th></tr></thead>
+  <tbody>
+  <% recent.forEach(function(a) { %>
+    <tr><td><%= a.title %></td><td><%= fmtDate(a.submitted_at) %></td><td><%= fmtPct(a.score) %> (<%= a.correct %>/<%= a.total %>)</td>
+      <td><span class="pill <%= a.passed ? 'passed' : 'failed' %>"><%= a.passed ? 'Pass' : 'Fail' %></span></td>
+      <td><a href="/attempts/<%= a.id %>">Review</a></td></tr>
+  <% }) %>
+  </tbody>
+</table>
+<% } %>
+<%- include('partials/foot') %>

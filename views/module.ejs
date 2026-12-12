@@ -1,0 +1,68 @@
+<%- include('partials/head') %>
+<p class="crumbs"><a href="/dashboard">My learning</a> › <%= m.section %></p>
+<div class="module-head">
+  <div>
+    <span class="chap">Chapter <%= m.chapter %></span>
+    <h1><%= m.title %></h1>
+  </div>
+  <div class="actions">
+    <% if (m.slides.length > 1) { %>
+    <a class="btn primary" href="/modules/<%= m.id %>/slides"><%= summary.readPct ? (summary.readDone ? 'Review slides' : 'Continue slides') : 'Start slides' %> (<%= m.slides.length %>)</a>
+    <% } %>
+    <% if (summary.gradedCount) { %>
+      <% if (maxAttempts && summary.attempts >= maxAttempts) { %>
+        <span class="btn disabled" title="Attempt limit reached">No attempts left</span>
+      <% } else { %>
+        <a class="btn accent" href="/modules/<%= m.id %>/quiz"><%= summary.attempts ? 'Retake quiz' : 'Take quiz' %></a>
+      <% } %>
+    <% } %>
+  </div>
+</div>
+
+<div class="stats">
+  <% if (m.slides.length > 1) { %><div class="stat"><span class="num"><%= summary.readPct %>%</span><span>Slides read</span><div class="bar"><i style="width:<%= summary.readPct %>%"></i></div></div><% } else { %><div class="stat"><span class="num">—</span><span>Assessment only (no reading)</span></div><% } %>
+  <div class="stat"><span class="num"><%= fmtPct(summary.best) %></span><span>Best score</span></div>
+  <div class="stat"><span class="num"><%= summary.passMark %>%</span><span>Pass mark</span></div>
+  <div class="stat"><span class="num"><%= summary.attempts %><%= maxAttempts ? '/' + maxAttempts : '' %></span><span>Attempts</span></div>
+</div>
+
+<div class="two-col">
+  <section class="card">
+    <h2>Learning objectives</h2>
+    <% if (m.objectives.length) { %>
+      <ol><% m.objectives.forEach(function(o) { %><li><%- rich(o) %></li><% }) %></ol>
+    <% } else { %><p class="muted">This chapter has no listed objectives. Review the slides and the competence checklist.</p><% } %>
+    <h2>About the quiz</h2>
+    <% if (summary.gradedCount) { %>
+      <p><%= summary.gradedCount %> scored questions<% if (shortCount) { %> plus <%= shortCount %> short-answer questions for self-review (not scored)<% } %>. You pass at <%= summary.passMark %>% or more.</p>
+    <% } else { %><p class="muted">This module is reading only; there is no scored quiz.</p><% } %>
+  </section>
+  <section class="card">
+    <h2>Competence checklist</h2>
+    <% if (summary.cert) { %>
+      <p>Last certification: <span class="pill <%= summary.cert.result === 'competent' ? 'passed' : 'failed' %>"><%= summary.cert.result === 'competent' ? 'Competent' : 'Not yet competent' %></span> on <%= fmtDate(summary.cert.certified_at) %></p>
+    <% } else if (m.checklist.length) { %>
+      <p class="muted">Not yet certified. Your supervisor will observe and certify these items.</p>
+    <% } %>
+    <% if (m.checklist.length) { %>
+      <ul class="checklist"><% m.checklist.forEach(function(c) { %><li><%- rich(c) %></li><% }) %></ul>
+    <% } else { %><p class="muted">No checklist for this chapter.</p><% } %>
+  </section>
+</div>
+
+<% if (attempts.length) { %>
+<section class="card">
+  <h2>Attempt history</h2>
+  <table class="table">
+    <thead><tr><th>#</th><th>Date</th><th>Score</th><th>Correct</th><th>Result</th><th></th></tr></thead>
+    <tbody>
+    <% attempts.forEach(function(a, i) { %>
+      <tr><td><%= attempts.length - i %></td><td><%= fmtDate(a.submitted_at) %></td><td><%= fmtPct(a.score) %></td><td><%= a.correct %>/<%= a.total %></td>
+        <td><span class="pill <%= a.passed ? 'passed' : 'failed' %>"><%= a.passed ? 'Pass' : 'Fail' %></span></td><td><a href="/attempts/<%= a.id %>">Review</a></td></tr>
+    <% }) %>
+    </tbody>
+  </table>
+</section>
+<% } %>
+<p class="muted small">Source: <%= m.source.join(', ') %></p>
+<%- include('partials/foot') %>

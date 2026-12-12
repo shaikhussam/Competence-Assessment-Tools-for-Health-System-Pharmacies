@@ -1,0 +1,29 @@
+<%- include('../partials/head') %>
+<p class="crumbs"><a href="/admin/modules">Modules</a> › <%= m.title %></p>
+<h1>Questions — <%= m.title %></h1>
+<p class="muted"><%= questions.filter(function(x){ return x.active && x.type !== 'short'; }).length %> active scored questions. Hidden questions are kept but not used in quizzes. Editing a source question marks it as custom so content refreshes will not overwrite it.</p>
+<table class="table compact">
+  <thead><tr><th>#</th><th>Type</th><th>Question</th><th>Answer</th><th>Source</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  <% questions.forEach(function(x) { %>
+    <tr class="<%= x.active ? '' : 'inactive' %>">
+      <td><%= x.number %></td>
+      <td><%= { mcq: 'MCQ', tf: 'T/F', numeric: 'Calc', short: 'Short' }[x.type] %></td>
+      <td><%= x.stem.length > 140 ? x.stem.slice(0, 140) + '…' : x.stem %></td>
+      <td><%= x.answer.length > 60 ? x.answer.slice(0, 60) + '…' : x.answer %></td>
+      <td><%= x.custom ? 'Custom' : (/-s\d+$/.test(x.id) ? 'Supplementary' : 'Book test') %></td>
+      <td><%= x.active ? 'Active' : 'Hidden' %></td>
+      <td class="nowrap"><a href="/admin/questions/<%= x.id %>">Edit</a>
+        <form method="post" action="/admin/questions/<%= x.id %>" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="action" value="toggle"><button class="link"><%= x.active ? 'Hide' : 'Restore' %></button></form></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<section class="card" id="add">
+  <h2>Add a question</h2>
+  <form method="post" action="/admin/modules/<%= m.id %>/questions" class="stack">
+    <%- include('_qform', { x: null }) %>
+    <button class="btn primary">Add question</button>
+  </form>
+</section>
+<%- include('../partials/foot') %>

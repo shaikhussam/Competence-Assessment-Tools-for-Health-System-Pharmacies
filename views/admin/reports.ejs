@@ -1,0 +1,21 @@
+<%- include('../partials/head') %>
+<h1>Staff competency report</h1>
+<p><a class="btn" href="/admin/reports.csv">Download CSV</a> <span class="muted small">Cells show each person’s best score; green = passed, red = attempted but not passed, blank = not attempted.</span></p>
+<div class="table-scroll">
+<table class="table matrix">
+  <thead><tr><th class="sticky">Staff</th><th>Overall</th><th>Passed</th>
+    <% modules.forEach(function(m) { %><th title="<%= m.title %>"><a href="/admin/modules/<%= m.id %>/questions">Ch<%= m.chapter %></a></th><% }) %></tr></thead>
+  <tbody>
+  <% if (!rows.length) { %><tr><td colspan="<%= modules.length + 3 %>" class="muted">No active staff yet.</td></tr><% } %>
+  <% rows.forEach(function(r) { %>
+    <tr><td class="sticky"><a href="/admin/users/<%= r.u.id %>"><%= r.u.name %></a><div class="small muted"><%= r.u.designation || '' %></div></td>
+      <td><%= fmtPct(r.sum.overall) %></td><td><%= r.sum.passedCount %>/<%= r.sum.quizCount %></td>
+      <% r.cells.forEach(function(c) { %>
+        <td class="cell <%= c && c.best !== null ? (c.passed ? 'c-pass' : 'c-fail') : '' %>"><%= c && c.best !== null ? Math.round(c.best) : '' %></td>
+      <% }) %></tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<p class="small muted"><% modules.forEach(function(m, i) { %>Ch<%= m.chapter %> = <%= m.title %><%= i < modules.length - 1 ? ' · ' : '' %><% }) %></p>
+<%- include('../partials/foot') %>
