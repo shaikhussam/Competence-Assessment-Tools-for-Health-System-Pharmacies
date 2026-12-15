@@ -2,6 +2,8 @@ import json
 css=open('/home/user/Competence-Assessment-Tools-for-Health-System-Pharmacies/public/css/app.css').read()
 extra="""
 [hidden]{display:none!important}
+.resume-box.first{border-top:0;margin:14px 0 18px;padding:12px;background:#fbf4ec;border-radius:8px}
+details.alt{margin:12px 0}details.alt summary{cursor:pointer;color:#0f5c5a}
 .optrow{display:flex;gap:8px;align-items:center}.optrow input{flex:1}
 .tag{font-style:normal;font-size:11px;padding:1px 6px;border-radius:8px;background:#f5c46b;color:#3b2a00;margin-left:4px}.tag.sub{background:#cfe9e4;color:#0b4f48}
 button.link{background:none;border:0;color:inherit;cursor:pointer;font:inherit;text-decoration:underline;padding:0}

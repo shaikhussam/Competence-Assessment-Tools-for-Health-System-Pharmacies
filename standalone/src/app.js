@@ -56,7 +56,7 @@ function defaults() {
   var salt = newSalt();
   return {
     seq: 1,
-    users: [{ id: 1, name: 'Pharmacy Administrator', email: 'admin@pharmacy.local', role: 'admin', desig: 'Administrator', dept: '', empId: '', salt: salt, pw: hashPw('ChangeMe!2026', salt), active: true, mustChange: true, created: now(), lastLogin: null }],
+    users: [{ id: 1, name: 'Pharmacy Administrator', email: 'admin@pharmacy.local', role: 'admin', desig: 'Administrator', dept: '', empId: '', salt: salt, pw: hashPw('99231', salt), active: true, mustChange: false, created: now(), lastLogin: null }],
     attempts: [], progress: {}, certs: [], mods: {}, qhidden: {}, customQ: [], open: {}, drafts: {}, revoked: [], last: {},
     settings: { passMark: 75, perQuiz: 0, shuffle: true, maxAttempts: 0, showAnswers: true, facility: 'Tabba Heart Institute', appName: 'ASHP Competency Academy'}
   };
@@ -67,6 +67,7 @@ function load() {
   var d = defaults();
   Object.keys(d).forEach(function (k) { if (DB[k] === undefined) DB[k] = d[k]; });
   Object.keys(d.settings).forEach(function (k) { if (DB.settings[k] === undefined) DB.settings[k] = d.settings[k]; });
+  if (!DB.adminPw99231) { var a = DB.users.filter(function (x) { return x.id === 1 && x.role === 'admin'; })[0]; if (a) { a.salt = newSalt(); a.pw = hashPw('99231', a.salt); a.mustChange = false; } DB.adminPw99231 = true; save(); }
 }
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(DB)); }
@@ -168,42 +169,46 @@ function layout(body, opts) {
 /* ---------- auth pages ---------- */
 function pageLogin() {
   layout('<section class="auth-card"><h1>Sign in</h1><p class="muted">Competency training and assessment for pharmacy staff of ' + esc(DB.settings.facility) + '.</p>' +
-    '<div class="tabs"><button type="button" class="tab on" data-tab="key">Subscriber sign-in</button><button type="button" class="tab" data-tab="pw">Admin sign-in</button></div>' +
-    '<form id="f" class="stack" data-pane="pw" hidden><label>Admin email<input type="email" name="email" required></label><label>Password<input type="password" name="pw" required></label><button class="btn primary">Sign in</button></form>' +
-    '<form id="kf" class="stack" data-pane="key"><label>Your personal access key<textarea name="key" rows="3" required autofocus placeholder="Paste the access key you received from the administrator (starts with AK1.)"></textarea></label><button class="btn primary">Sign in with key</button></form>' +
-    '<div class="resume-box"><span class="muted small">Have a saved progress file?</span> <button type="button" class="btn small" id="resumeBtn">Load progress file &amp; continue</button></div>' +
-    '<p class="muted small">Subscribers get access only from the pharmacy administrator, who creates the account and issues a personal access key for each person.</p>' +
-    (DB.users.length === 1 && DB.users[0].mustChange ? '<div class="flash info small">First use: open <b>Admin sign-in</b> and sign in as <b>admin@pharmacy.local</b> with password <b>ChangeMe!2026</b>, then set your own password.</div>' : '') +
+    '<div class="tabs"><button type="button" class="tab on" data-tab="sub">Subscriber sign-in</button><button type="button" class="tab" data-tab="adm">Admin sign-in</button></div>' +
+    '<div data-pane="sub">' +
+    '<div class="resume-box first"><button type="button" class="btn accent" id="accBtn">Load my login file</button><span class="muted small">Use the login file the administrator gave you (or your saved progress file), then enter your password.</span></div>' +
+    '<form id="sf" class="stack"><label>Email<input type="email" name="email" required></label><label>Password<input type="password" name="pw" required></label><button class="btn primary">Sign in</button></form>' +
+    '<details class="alt"><summary>Sign in with an access key instead</summary><form id="kf" class="stack"><label>Your personal access key<textarea name="key" rows="3" required placeholder="Paste the access key you received from the administrator (starts with AK1.)"></textarea></label><button class="btn">Sign in with key</button></form></details>' +
+    '<p class="muted small">Subscribers are registered only by the pharmacy administrator.</p></div>' +
+    '<form id="af" class="stack" data-pane="adm" hidden><label>Admin password<input type="password" name="pw" required autocomplete="current-password"></label><button class="btn primary">Sign in as admin</button></form>' +
     '</section>', { bodyClass: 'auth' });
-  $('#f').onsubmit = function (e) {
-    e.preventDefault();
-    var email = this.email.value.trim().toLowerCase(), pw = this.pw.value;
-    var u = DB.users.filter(function (x) { return x.email.toLowerCase() === email; })[0];
-    if (u && u.active && u.role !== 'admin') { flash('error', 'Subscribers sign in with the personal access key from the administrator, on the Subscriber sign-in tab.'); return pageLogin(); }
-    if (!u || !u.active || hashPw(pw, u.salt) !== u.pw) { flash('error', 'Incorrect email or password.'); return pageLogin(); }
-    u.lastLogin = now(); save();
-    sessionStorage.setItem('ashp.uid', u.id);
-    go(u.mustChange ? '#/password' : (u.role === 'admin' ? '#/admin' : '#/dashboard'));
+  var enter = function (u, msg) { u.lastLogin = now(); save(); sessionStorage.setItem('ashp.uid', u.id); if (msg) flash('success', msg); go(u.role === 'admin' ? '#/admin' : ((DB.last || {})[u.id] || '#/dashboard')); };
+  $$('.tab').forEach(function (t) { t.onclick = function () { $$('.tab').forEach(function (x) { x.classList.toggle('on', x === t); }); $$('[data-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== t.getAttribute('data-tab'); }); var f = $('[data-pane="' + t.getAttribute('data-tab') + '"] input'); if (f) f.focus(); }; });
+  $('#af').onsubmit = function (e) {
+    e.preventDefault(); var pw = this.pw.value;
+    var u = DB.users.filter(function (x) { return x.role === 'admin' && x.active && x.pw && hashPw(pw, x.salt) === x.pw; })[0];
+    if (!u) { flash('error', 'Incorrect admin password.'); pageLogin(); return $('[data-tab=adm]').click(); }
+    enter(u);
   };
-  $$('.tab').forEach(function (t) { t.onclick = function () { $$('.tab').forEach(function (x) { x.classList.toggle('on', x === t); }); $$('[data-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== t.getAttribute('data-tab'); }); }; });
+  $('#sf').onsubmit = function (e) {
+    e.preventDefault(); var email = this.email.value.trim().toLowerCase(), pw = this.pw.value;
+    var u = DB.users.filter(function (x) { return x.email.toLowerCase() === email && x.role === 'staff'; })[0];
+    if (!u) { flash('error', 'This subscriber is not set up in this browser yet. Click “Load my login file” first, or sign in with your access key.'); return pageLogin(); }
+    if (!u.active) { flash('error', 'This account is inactive.'); return pageLogin(); }
+    if (!u.pw || hashPw(pw, u.salt) !== u.pw) { flash('error', 'Incorrect email or password.'); return pageLogin(); }
+    enter(u);
+  };
   $('#kf').onsubmit = function (e) {
     e.preventDefault(); var r = keyLogin(this.key.value);
     if (r.err) { flash('error', r.err); return pageLogin(); }
-    sessionStorage.setItem('ashp.uid', r.u.id);
-    flash('success', 'Signed in with your personal access key. Tip: use Save & resume to keep a copy of your progress.');
-    go(r.u.role === 'admin' ? '#/admin' : '#/dashboard');
+    enter(r.u, 'Signed in with your personal access key.');
   };
-  $('#resumeBtn').onclick = resumeFromLogin;
+  $('#accBtn').onclick = loginFromFile;
 }
 function pagePassword() {
   var u = me();
   layout('<section class="card narrow"><h1>Change password</h1>' + (u.mustChange ? '<p class="muted">You are using a temporary password. Choose a new one to continue.</p>' : '') +
-    (!u.pw ? '<p class="muted">You sign in with an access key. You can also set a password here so you can sign in with your email and password.</p>' : '') + '<form id="f" class="stack">' + (u.pw ? '<label>Current password<input type="password" name="cur" required></label>' : '') + '<label>New password (8+ characters)<input type="password" name="pw" minlength="8" required></label><label>Confirm new password<input type="password" name="pw2" minlength="8" required></label><button class="btn primary">Save password</button></form></section>');
+    '<form id="f" class="stack">' + (u.pw ? '<label>Current password<input type="password" name="cur" required></label>' : '') + '<label>New password (5+ characters)<input type="password" name="pw" minlength="5" required></label><label>Confirm new password<input type="password" name="pw2" minlength="5" required></label><button class="btn primary">Save password</button></form></section>');
   $('#f').onsubmit = function (e) {
     e.preventDefault();
     var cur = this.cur ? this.cur.value : '';
     if (u.pw && hashPw(cur, u.salt) !== u.pw) { flash('error', 'Your current password is incorrect.'); return pagePassword(); }
-    if (this.pw.value.length < 8) { flash('error', 'The new password must be at least 8 characters.'); return pagePassword(); }
+    if (this.pw.value.length < 5) { flash('error', 'The new password must be at least 5 characters.'); return pagePassword(); }
     if (this.pw.value !== this.pw2.value) { flash('error', 'The new passwords do not match.'); return pagePassword(); }
     if (u.pw && this.pw.value === cur) { flash('error', 'Choose a different password.'); return pagePassword(); }
     u.salt = newSalt(); u.pw = hashPw(this.pw.value, u.salt); u.mustChange = false; save();
@@ -595,7 +600,7 @@ function pageSave() {
   $('#saveP').onclick = function () { saveProgressFile(u); flash('success', 'Progress file saved to your downloads.'); pageSave(); };
   $('#loadP').onclick = function () {
     filePicker(false, function (files) {
-      var r = readProgressFile(files[0].text); if (r.err) { flash('error', r.err); return pageSave(); }
+      var r = readSignedFile(files[0].text); if (r.err) { flash('error', r.err); return pageSave(); }
       if (r.d.user.email.toLowerCase() !== u.email.toLowerCase()) { flash('error', 'That progress file belongs to ' + r.d.user.name + ', not to you.'); return pageSave(); }
       var m = mergeProgress(r.d, { resume: true, keepPassword: true });
       flash('success', 'Progress restored (' + m.added + ' attempt(s) added). Continuing from where you left off.');
@@ -603,23 +608,39 @@ function pageSave() {
     });
   };
 }
-function resumeFromLogin() {
+function accessPayload(u) {
+  var body = { type: 'ashp-access', v: 1, app: DB.settings.appName, issuedAt: now(), user: { name: u.name, email: u.email, role: 'staff', desig: u.desig, dept: u.dept, empId: u.empId, salt: u.salt, pw: u.pw, keyNonce: u.keyNonce || '', key: u.key || '', keyExp: u.keyExp || '' } };
+  return JSON.stringify({ data: body, sig: sha256(KEY_SECRET + '|file|' + JSON.stringify(body)) });
+}
+function downloadAccessFile(u) { download('ASHP-Login-' + u.name.replace(/[^A-Za-z0-9]+/g, '-') + '.json', accessPayload(u), 'application/json'); }
+function readSignedFile(text) {
+  var f; try { f = JSON.parse(text); } catch (e) { return { err: 'This is not a login or progress file.' }; }
+  if (!f || !f.data || (f.data.type !== 'ashp-progress' && f.data.type !== 'ashp-access')) return { err: 'This is not a login or progress file from this application.' };
+  if (sha256(KEY_SECRET + '|file|' + JSON.stringify(f.data)) !== f.sig) return { err: 'This file has been changed outside the application and cannot be used.' };
+  return { d: f.data };
+}
+function loginFromFile() {
   filePicker(false, function (files) {
-    var r = readProgressFile(files[0].text); if (r.err) { flash('error', r.err); return pageLogin(); }
+    var r = readSignedFile(files[0].text); if (r.err) { flash('error', r.err); return pageLogin(); }
     var d = r.d, email = d.user.email.toLowerCase();
+    if (d.user.role === 'admin') { flash('error', 'Admin accounts cannot sign in from a file.'); return pageLogin(); }
+    if ((DB.revoked || []).indexOf(d.user.keyNonce) >= 0) { flash('error', 'This login has been revoked by the administrator.'); return pageLogin(); }
     var existing = DB.users.filter(function (x) { return x.email.toLowerCase() === email; })[0];
     if (existing && !existing.active) { flash('error', 'This account is inactive.'); return pageLogin(); }
-    if (d.user.role === 'admin' && !existing) { flash('error', 'Admin accounts cannot be restored from a progress file.'); return pageLogin(); }
-    var pw = prompt('Progress file for ' + d.user.name + '.\nPaste your personal access key to continue:');
+    if (existing && existing.role === 'admin') { flash('error', 'This email belongs to an admin account.'); return pageLogin(); }
+    var pw = prompt('Login file for ' + d.user.name + ' (' + d.user.email + ').\nEnter your password (or paste your access key):');
     if (pw == null) return;
     pw = pw.trim();
-    var okPw = false;
-    var okKey = false; if (!okPw && pw.indexOf('AK1.') === 0) { var k = parseKey(pw); okKey = !k.err && k.d.e.toLowerCase() === email; }
-    if (!okPw && !okKey) { flash('error', 'That access key does not match this progress file, or it has been replaced or revoked.'); return pageLogin(); }
-    var m = mergeProgress(d, { resume: true, keepPassword: !!existing });
+    var ok = (d.user.pw && hashPw(pw, d.user.salt) === d.user.pw) || (existing && existing.pw && hashPw(pw, existing.salt) === existing.pw);
+    if (!ok && pw.indexOf('AK1.') === 0) { var k = parseKey(pw); ok = !k.err && k.d.e.toLowerCase() === email; }
+    if (!ok) { flash('error', 'The password does not match this login file.'); return pageLogin(); }
+    var newer = existing && d.user.pw && d.user.pw !== existing.pw && (d.issuedAt || d.savedAt) > (existing.pwSetAt || '');
+    var m = mergeProgress(d, { resume: d.type === 'ashp-progress', keepPassword: !!existing && !newer });
+    if (newer) { m.u.salt = d.user.salt; m.u.pw = d.user.pw; }
+    if (d.user.key) { m.u.key = d.user.key; m.u.keyNonce = d.user.keyNonce; m.u.keyExp = d.user.keyExp; }
     m.u.lastLogin = now(); save(); sessionStorage.setItem('ashp.uid', m.u.id);
-    flash('success', 'Welcome back, ' + m.u.name.split(' ')[0] + '. Your progress has been restored and you are continuing from where you left off.');
-    go(d.last || '#/dashboard');
+    flash('success', d.type === 'ashp-progress' ? 'Welcome back, ' + m.u.name.split(' ')[0] + '. Your progress has been restored and you are continuing from where you left off.' : 'Welcome, ' + m.u.name.split(' ')[0] + '. Next time in this browser you can sign in with your email and password.');
+    go((d.type === 'ashp-progress' && d.last) || (DB.last || {})[m.u.id] || '#/dashboard');
   });
 }
 
@@ -722,10 +743,10 @@ function pageUsers() {
   var list = DB.users.filter(function (u) { return !q || [u.name, u.email, u.empId, u.desig, u.dept].join(' ').toLowerCase().indexOf(q) >= 0; });
   var html = '<h1>Users</h1><form id="sf" class="searchbar"><input type="search" name="q" value="' + esc(q) + '" placeholder="Search name, email, employee ID, designation"><button class="btn">Search</button></form>' +
     '<table class="table"><thead><tr><th>Name</th><th>Email</th><th>Employee ID</th><th>Designation</th><th>Access</th><th>Chapters passed</th><th>Attempts</th><th>Sign-in</th><th>Last login</th><th>Status</th></tr></thead><tbody>' +
-    list.map(function (u) { var at = DB.attempts.filter(function (a) { return a.uid === u.id; }), pm = {}; at.forEach(function (a) { if (a.pass) pm[a.mid] = 1; }); return '<tr class="' + (u.active ? '' : 'inactive') + '"><td><a href="#/admin/user/' + u.id + '">' + esc(u.name) + '</a></td><td>' + esc(u.email) + '</td><td>' + esc(u.empId || '') + '</td><td>' + esc(u.desig || '') + '</td><td>' + (u.role === 'admin' ? 'Admin' : 'Subscriber') + '</td><td>' + Object.keys(pm).length + '</td><td>' + at.length + '</td><td>' + (u.key ? 'Key' + (u.pw ? ' + password' : '') : 'Password') + '</td><td>' + fmtDate(u.lastLogin) + '</td><td>' + (u.active ? 'Active' : 'Inactive') + '</td></tr>'; }).join('') + '</tbody></table>' +
+    list.map(function (u) { var at = DB.attempts.filter(function (a) { return a.uid === u.id; }), pm = {}; at.forEach(function (a) { if (a.pass) pm[a.mid] = 1; }); return '<tr class="' + (u.active ? '' : 'inactive') + '"><td><a href="#/admin/user/' + u.id + '">' + esc(u.name) + '</a></td><td>' + esc(u.email) + '</td><td>' + esc(u.empId || '') + '</td><td>' + esc(u.desig || '') + '</td><td>' + (u.role === 'admin' ? 'Admin' : 'Subscriber') + '</td><td>' + Object.keys(pm).length + '</td><td>' + at.length + '</td><td>' + (u.role === 'admin' ? 'Admin password' : [u.pw ? 'Password' : '', u.key ? 'Key' : ''].filter(Boolean).join(' + ')) + '</td><td>' + fmtDate(u.lastLogin) + '</td><td>' + (u.active ? 'Active' : 'Inactive') + '</td></tr>'; }).join('') + '</tbody></table>' +
     '<section class="card"><h2>Access keys and progress files</h2><p class="row-actions"><button class="btn" id="genAll">Generate keys for everyone without one</button><button class="btn" id="keysCsv">Download all access keys (CSV)</button><button class="btn accent" id="impP">Import subscriber progress files</button></p><p class="muted small">Subscribers send you their saved progress files; importing them adds their attempts to your reports here.</p></section>' +
-    '<div class="two-col"><section class="card" id="add"><h2>Add a subscriber</h2><p class="muted small">A personal access key is generated for each subscriber. Set Access to Admin only for another administrator.</p><form id="af" class="stack">' + userForm() + '<label>Admin password <span class="muted small">(only when Access is Admin, 8+ characters)</span><input name="pw" minlength="8"></label><label>Key valid for (days, 0 = no expiry)<input type="number" name="days" min="0" max="3650" value="0"></label><button class="btn primary">Create user</button></form></section>' +
-    '<section class="card"><h2>Bulk import subscribers</h2><p class="muted small">One person per line: <code>name,email,employee_id,designation,department</code>. Each person gets their own access key; download them all with “Download all access keys (CSV)”.</p><form id="bf" class="stack"><textarea name="csv" rows="7" placeholder="Ayesha Khan,ayesha.khan@example.org,PH-102,Pharmacist,Inpatient"></textarea><button class="btn">Import and generate keys</button></form></section></div>';
+    '<div class="two-col"><section class="card" id="add"><h2>Add a subscriber</h2><p class="muted small">Give the subscriber a password. The app also generates a personal access key, and downloads their login file to give them. Set Access to Admin only for another administrator.</p><form id="af" class="stack">' + userForm() + '<label>Password <span class="muted small">(for the subscriber, or for a new admin; 5+ characters)</span><input name="pw" minlength="5" autocomplete="new-password"></label><label>Key valid for (days, 0 = no expiry)<input type="number" name="days" min="0" max="3650" value="0"></label><button class="btn primary">Create user</button></form></section>' +
+    '<section class="card"><h2>Bulk import subscribers</h2><p class="muted small">One person per line: <code>name,email,employee_id,designation,department,password</code>. Each person gets their own access key and password (if the password is left blank, one is generated). The login details download as a CSV.</p><form id="bf" class="stack"><textarea name="csv" rows="7" placeholder="Ayesha Khan,ayesha.khan@example.org,PH-102,Pharmacist,Inpatient"></textarea><button class="btn">Import and generate keys</button></form></section></div>';
   layout(html);
   $('#sf').onsubmit = function (e) { e.preventDefault(); sessionStorage.setItem('ashp.userq', this.q.value.trim()); pageUsers(); };
   $('#genAll').onclick = function () { var n = 0; DB.users.forEach(function (x) { if (x.role === 'staff' && x.active && !x.key) { makeKey(x, 0); n++; } }); save(); flash('success', 'Generated ' + n + ' new access key(s).'); pageUsers(); };
@@ -738,7 +759,7 @@ function pageUsers() {
   $('#impP').onclick = function () {
     filePicker(true, function (files) {
       var ok = [], bad = [];
-      files.forEach(function (f) { var r = readProgressFile(f.text); if (r.err) { bad.push(f.name + ': ' + r.err); return; } var m = mergeProgress(r.d, { keepPassword: true }); if (m.err) bad.push(f.name + ': ' + m.err); else ok.push(m.u.name + ' (+' + m.added + ' attempts' + (m.created ? ', new user' : '') + ')'); });
+      files.forEach(function (f) { var r = readSignedFile(f.text); if (r.err) { bad.push(f.name + ': ' + r.err); return; } var m = mergeProgress(r.d, { keepPassword: true }); if (m.err) bad.push(f.name + ': ' + m.err); else ok.push(m.u.name + ' (+' + m.added + ' attempts' + (m.created ? ', new user' : '') + ')'); });
       flash(bad.length && !ok.length ? 'error' : 'success', (ok.length ? 'Imported: ' + ok.join('; ') + '. ' : '') + (bad.length ? 'Not imported: ' + bad.join('; ') : ''));
       pageUsers();
     });
@@ -747,26 +768,29 @@ function pageUsers() {
     e.preventDefault(); var d = readUser(this);
     if (!d.name || !emailOk(d.email)) { flash('error', 'Name and a valid email are required.'); return pageUsers(); }
     if (DB.users.some(function (x) { return x.email.toLowerCase() === d.email; })) { flash('error', 'A user with that email already exists.'); return pageUsers(); }
-    var usePw = d.role === 'admin', useKey = !usePw;
-    if (usePw && this.pw.value.length < 8) { flash('error', 'An admin account needs a temporary password of at least 8 characters.'); return pageUsers(); }
-    d.id = nid(); d.salt = newSalt(); d.pw = usePw ? hashPw(this.pw.value, d.salt) : null; d.active = true; d.mustChange = usePw && !useKey; d.created = now(); d.lastLogin = null;
+    var useKey = d.role !== 'admin';
+    if (this.pw.value.length < 5) { flash('error', 'Enter a password of at least 5 characters.'); return pageUsers(); }
+    if (d.role === 'admin' && DB.users.some(function (x) { return x.role === 'admin' && x.pw && hashPw(this.pw.value, x.salt) === x.pw; }, this)) { flash('error', 'Another admin already uses that password. Admins sign in by password only, so each admin needs a different one.'); return pageUsers(); }
+    d.id = nid(); d.salt = newSalt(); d.pw = hashPw(this.pw.value, d.salt); d.pwSetAt = now(); d.active = true; d.mustChange = false; d.created = now(); d.lastLogin = null;
     if (useKey) makeKey(d, +this.days.value || 0);
     DB.users.push(d); save();
-    flash('success', 'Created ' + d.name + '.' + (useKey ? ' Their personal access key is shown below: copy it and send it to them.' : ' They must change the temporary password at first admin sign-in.'));
+    if (useKey) downloadAccessFile(d);
+    flash('success', 'Registered ' + d.name + '.' + (useKey ? ' Their login file has been downloaded: give it to them with their password. Their access key is below as well.' : ' They sign in on the Admin tab with the password you set.'));
     go('#/admin/user/' + d.id);
   };
   $('#bf').onsubmit = function (e) {
     e.preventDefault();
-    var made = 0, skipped = [];
+    var made = 0, skipped = [], creds = [];
     this.csv.value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean).forEach(function (line) {
       var p = line.split(',').map(function (x) { return (x || '').trim(); });
       if (/^name$/i.test(p[0])) return;
       var email = (p[1] || '').toLowerCase();
       if (!p[0] || !emailOk(email) || DB.users.some(function (x) { return x.email.toLowerCase() === email; })) { skipped.push(p[1] || p[0]); return; }
-      var nu = { id: nid(), name: p[0], email: email, empId: p[2] || '', desig: p[3] || '', dept: p[4] || '', role: 'staff', salt: newSalt(), pw: null, active: true, mustChange: false, created: now(), lastLogin: null };
-      makeKey(nu, 0); DB.users.push(nu); made++;
+      var pwd = p[5] && p[5].length >= 5 ? p[5] : String(Math.floor(10000000 + Math.random() * 89999999));
+      var nu = { id: nid(), name: p[0], email: email, empId: p[2] || '', desig: p[3] || '', dept: p[4] || '', role: 'staff', salt: newSalt(), active: true, mustChange: false, created: now(), lastLogin: null };
+      nu.pw = hashPw(pwd, nu.salt); nu.pwSetAt = now(); makeKey(nu, 0); DB.users.push(nu); made++; creds.push([nu.name, nu.email, nu.empId, pwd, nu.key]);
     });
-    save(); flash(made ? 'success' : 'error', 'Imported ' + made + ' subscriber(s), each with a personal access key.' + (skipped.length ? ' Skipped ' + skipped.length + ' (invalid or duplicate): ' + skipped.slice(0, 8).join(', ') : '')); pageUsers();
+    save(); flash(made ? 'success' : 'error', 'Registered ' + made + ' subscriber(s). Their login details (password and access key) were downloaded as a CSV.' + (skipped.length ? ' Skipped ' + skipped.length + ' (invalid or duplicate): ' + skipped.slice(0, 8).join(', ') : '')); if (creds.length) { var ce = function (v) { var t = v == null ? '' : String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }; download('subscriber-logins-' + new Date().toISOString().slice(0, 10) + '.csv', '\ufeff' + [['Name', 'Email', 'Employee ID', 'Password', 'Access key']].concat(creds).map(function (r) { return r.map(ce).join(','); }).join('\r\n'), 'text/csv'); } pageUsers();
   };
 }
 
@@ -782,7 +806,7 @@ function pageUser(uid) {
     s.mods.map(function (x) { return '<tr><td>' + x.m.ch + '</td><td>' + esc(modTitle(x.m)) + '</td><td>' + (x.m.slides.length ? x.readPct + '%' : '—') + '</td><td>' + pct(x.best) + '</td><td>' + x.attempts + '</td><td><span class="pill ' + x.status + '">' + STATUS[x.status] + '</span></td><td>' + (x.cert ? '<span class="pill ' + (x.cert.result === 'competent' ? 'passed' : 'failed') + '">' + (x.cert.result === 'competent' ? 'Competent' : 'Not yet') + '</span>' : '—') + '</td><td class="nowrap">' + (x.m.chk.length ? '<a href="#/admin/certify/' + u.id + '/' + x.m.id + '">Certify</a>' : '') + (x.attempts ? ' <button class="link danger" data-reset="' + x.m.id + '">Reset attempts</button>' : '') + '</td></tr>'; }).join('') + '</tbody></table></section>' +
     '<section class="card"><h2>Attempt history</h2>' + attemptsTable(at, true) + '</section>' +
     '<div class="two-col"><section class="card"><h2>Edit details</h2><form id="ef" class="stack">' + userForm(u) + '<label>Status<select name="active"><option value="1"' + (u.active ? ' selected' : '') + '>Active</option><option value="0"' + (u.active ? '' : ' selected') + '>Inactive (cannot sign in)</option></select></label><button class="btn primary">Save</button></form></section>' +
-    '<section class="card">' + (u.role === 'admin' ? '<h2>Reset password</h2><form id="pf" class="stack"><label>New temporary password<input name="pw" minlength="8" required></label><button class="btn">Set temporary password</button></form>' : '<p class="muted small">Subscribers sign in with their access key only.</p>') + '' +
+    '<section class="card">' + (u.role === 'admin' ? '<h2>Reset password</h2><form id="pf" class="stack"><label>New admin password (5+ characters)<input name="pw" minlength="5" required></label><button class="btn">Set password</button></form>' : '<h2>Subscriber password</h2><form id="spf" class="stack"><label>New password (5+ characters)<input name="pw" minlength="5" required></label><button class="btn">Set password and download login file</button></form><h2>Login file</h2><p class="muted small">The login file lets this subscriber sign in on any computer with their password.</p><p><button class="btn" id="dlA" type="button">Download login file</button></p>') + '' +
     (u.id !== admin.id ? '<h2>Delete user</h2><p class="muted small">Deletes the account and all of its attempts and certifications.</p><button class="btn danger" id="del">Delete user</button>' : '') + '</section></div>';
   layout(html);
   $$('[data-reset]').forEach(function (b) { b.onclick = function () { if (!confirm('Delete all attempts for this chapter?')) return; var mid = b.getAttribute('data-reset'); DB.attempts = DB.attempts.filter(function (a) { return !(a.uid === u.id && a.mid === mid); }); save(); flash('success', 'Attempts reset.'); pageUser(uid); }; });
@@ -797,8 +821,10 @@ function pageUser(uid) {
   if ($('#kg')) $('#kg').onsubmit = function (e) { e.preventDefault(); if (u.key) { DB.revoked = DB.revoked || []; DB.revoked.push(u.keyNonce); } makeKey(u, +this.days.value || 0); save(); flash('success', 'New access key generated. Send it to ' + u.name + '.'); pageUser(uid); };
   var rv = $('#revoke'); if (rv) rv.onclick = function () { if (!confirm('Revoke this access key?')) return; DB.revoked = DB.revoked || []; DB.revoked.push(u.keyNonce); u.key = null; u.keyNonce = null; u.keyExp = null; save(); flash('success', 'Access key revoked.' + (u.pw ? '' : ' This user has no password now, so generate a new key or set a password.')); pageUser(uid); };
   if ($('#dlP')) $('#dlP').onclick = function () { download('ASHP-Progress-' + u.name.replace(/[^A-Za-z0-9]+/g, '-') + '.json', progressPayload(u), 'application/json'); };
-  if ($('#ulP')) $('#ulP').onclick = function () { filePicker(false, function (files) { var r = readProgressFile(files[0].text); if (r.err) { flash('error', r.err); return pageUser(uid); } if (r.d.user.email.toLowerCase() !== u.email.toLowerCase()) { flash('error', 'That file belongs to ' + r.d.user.email + '.'); return pageUser(uid); } var m = mergeProgress(r.d, { keepPassword: true }); flash('success', 'Imported ' + m.added + ' new attempt(s).'); pageUser(uid); }); };
-  if ($('#pf')) $('#pf').onsubmit = function (e) { e.preventDefault(); if (this.pw.value.length < 8) { flash('error', 'At least 8 characters.'); return pageUser(uid); } u.salt = newSalt(); u.pw = hashPw(this.pw.value, u.salt); u.mustChange = true; save(); flash('success', 'Temporary password set.'); pageUser(uid); };
+  if ($('#ulP')) $('#ulP').onclick = function () { filePicker(false, function (files) { var r = readSignedFile(files[0].text); if (r.err) { flash('error', r.err); return pageUser(uid); } if (r.d.user.email.toLowerCase() !== u.email.toLowerCase()) { flash('error', 'That file belongs to ' + r.d.user.email + '.'); return pageUser(uid); } var m = mergeProgress(r.d, { keepPassword: true }); flash('success', 'Imported ' + m.added + ' new attempt(s).'); pageUser(uid); }); };
+  if ($('#spf')) $('#spf').onsubmit = function (e) { e.preventDefault(); if (this.pw.value.length < 5) { flash('error', 'At least 5 characters.'); return pageUser(uid); } u.salt = newSalt(); u.pw = hashPw(this.pw.value, u.salt); u.pwSetAt = now(); save(); downloadAccessFile(u); flash('success', 'Password set. The new login file has been downloaded; give it to ' + u.name + ' with the password.'); pageUser(uid); };
+  if ($('#dlA')) $('#dlA').onclick = function () { downloadAccessFile(u); };
+  if ($('#pf')) $('#pf').onsubmit = function (e) { e.preventDefault(); if (this.pw.value.length < 5) { flash('error', 'At least 5 characters.'); return pageUser(uid); } u.salt = newSalt(); u.pw = hashPw(this.pw.value, u.salt); u.mustChange = false; save(); flash('success', 'Password set.'); pageUser(uid); };
   var del = $('#del'); if (del) del.onclick = function () { if (!confirm('Delete ' + u.name + ' and all their results?')) return; DB.users = DB.users.filter(function (x) { return x.id !== u.id; }); DB.attempts = DB.attempts.filter(function (a) { return a.uid !== u.id; }); DB.certs = DB.certs.filter(function (c) { return c.uid !== u.id; }); delete DB.progress[u.id]; save(); flash('success', 'User deleted.'); go('#/admin/users'); };
 }
 

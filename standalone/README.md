@@ -2,8 +2,8 @@
 
 `ASHP-Competency-App.html` is the whole app in one file: all chapters, slide decks, quizzes, scoring, subscriber and admin logins, and a downloadable PDF progress report. Open it in any modern browser; no server or internet is needed.
 
-- First sign-in: open **Admin sign-in** and use `admin@pharmacy.local` / `ChangeMe!2026` (you must set a new password).
-- Only the admin grants access: after signing in, the admin adds each subscriber (or pastes a list) and the app generates a personal access key for each one. Subscribers sign in with that key only; there is no self sign-up and no subscriber password.
+- Admin sign-in: open the **Admin sign-in** tab and enter the admin password only (default `99231`; it can be changed under Password).
+- Only the admin grants access: after signing in, the admin adds each subscriber (or pastes a list) and the app generates a personal access key for each one. The admin also sets each subscriber's password, and the app downloads a signed **login file** for that person (bulk registration downloads a CSV of passwords and keys). On any computer the subscriber clicks **Load my login file** and enters their password; after that, email and password work in that browser. There is no self sign-up.
 - Admin creates subscriber accounts (one at a time or bulk paste), certifies checklists, views the staff × chapter report (CSV) and each subscriber's PDF progress report.
 - Subscribers read slides, take the quiz for every chapter, review answers, and download their own progress report as PDF.
 - **Personal access keys:** the admin issues each subscriber a key under Users (admins use email and password). A key works on any computer that has this HTML file. Keys can expire, be regenerated or be revoked, and all keys can be exported as CSV.
