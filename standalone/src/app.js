@@ -57,7 +57,7 @@ function defaults() {
   return {
     seq: 1,
     users: [{ id: 1, name: 'Pharmacy Administrator', email: 'admin@pharmacy.local', role: 'admin', desig: 'Administrator', dept: '', empId: '', salt: salt, pw: hashPw('ChangeMe!2026', salt), active: true, mustChange: true, created: now(), lastLogin: null }],
-    attempts: [], progress: {}, certs: [], mods: {}, qhidden: {}, customQ: [], open: {},
+    attempts: [], progress: {}, certs: [], mods: {}, qhidden: {}, customQ: [], open: {}, drafts: {}, revoked: [], last: {},
     settings: { passMark: 75, perQuiz: 0, shuffle: true, maxAttempts: 0, showAnswers: true, facility: 'Tabba Heart Institute', appName: 'ASHP Competency Academy', allowSignup: false }
   };
 }
@@ -148,9 +148,9 @@ function layout(body, opts) {
   if (u) {
     var on = function (p) { return path.indexOf(p) === 0 ? ' class="on"' : ''; };
     if (u.role === 'admin') {
-      nav += '<a href="#/admin"' + (path === '#/admin' ? ' class="on"' : '') + '>Dashboard</a><a href="#/admin/users"' + on('#/admin/user') + '>Users</a><a href="#/admin/modules"' + on('#/admin/m') + '>Modules</a><a href="#/admin/reports"' + on('#/admin/reports') + '>Reports</a><a href="#/admin/settings"' + on('#/admin/settings') + '>Settings</a><a href="#/dashboard"' + on('#/dashboard') + '>Learner view</a>';
+      nav += '<a href="#/admin"' + (path === '#/admin' ? ' class="on"' : '') + '>Dashboard</a><a href="#/admin/users"' + on('#/admin/user') + '>Users</a><a href="#/admin/modules"' + on('#/admin/m') + '>Modules</a><a href="#/admin/reports"' + on('#/admin/reports') + '>Reports</a><a href="#/admin/settings"' + on('#/admin/settings') + '>Settings</a><a href="#/library"' + on('#/library') + '>Chapter PDFs</a><a href="#/dashboard"' + on('#/dashboard') + '>Learner view</a>';
     } else {
-      nav += '<a href="#/dashboard"' + on('#/dashboard') + '>My learning</a><a href="#/history"' + on('#/history') + '>My results</a><a href="#/report"' + on('#/report') + '>Progress report</a>';
+      nav += '<a href="#/dashboard"' + on('#/dashboard') + '>My learning</a><a href="#/history"' + on('#/history') + '>My results</a><a href="#/library"' + on('#/library') + (path.indexOf('#/read') === 0 ? ' class="on"' : '') + '>Complete chapters</a><a href="#/report"' + on('#/report') + '>Progress report</a><a href="#/save"' + on('#/save') + '>Save &amp; resume</a>';
     }
     nav += '<a href="#/about"' + on('#/about') + '>About</a><span class="who">' + esc(u.name) + (u.role === 'admin' ? ' <em class="tag">Admin</em>' : ' <em class="tag sub">Subscriber</em>') + '</span><a href="#/password">Password</a><button class="link" id="logoutBtn">Sign out</button>';
   }
@@ -168,7 +168,10 @@ function layout(body, opts) {
 /* ---------- auth pages ---------- */
 function pageLogin() {
   layout('<section class="auth-card"><h1>Sign in</h1><p class="muted">Competency training and assessment for pharmacy staff of ' + esc(DB.settings.facility) + '.</p>' +
-    '<form id="f" class="stack"><label>Email<input type="email" name="email" required autofocus></label><label>Password<input type="password" name="pw" required></label><button class="btn primary">Sign in</button></form>' +
+    '<div class="tabs"><button type="button" class="tab on" data-tab="pw">Email &amp; password</button><button type="button" class="tab" data-tab="key">Access key</button></div>' +
+    '<form id="f" class="stack" data-pane="pw"><label>Email<input type="email" name="email" required autofocus></label><label>Password<input type="password" name="pw" required></label><button class="btn primary">Sign in</button></form>' +
+    '<form id="kf" class="stack" data-pane="key" hidden><label>Personal access key<textarea name="key" rows="3" required placeholder="Paste the access key you received from the administrator (starts with AK1.)"></textarea></label><button class="btn primary">Sign in with key</button></form>' +
+    '<div class="resume-box"><span class="muted small">Have a saved progress file?</span> <button type="button" class="btn small" id="resumeBtn">Load progress file &amp; continue</button></div>' +
     (DB.settings.allowSignup ? '<p class="small">New staff member? <a href="#/signup">Create a subscriber account</a></p>' : '<p class="muted small">Subscriber accounts are created by the pharmacy administrator.</p>') +
     (DB.users.length === 1 && DB.users[0].mustChange ? '<div class="flash info small">First use: sign in as <b>admin@pharmacy.local</b> with password <b>ChangeMe!2026</b>, then set your own password.</div>' : '') +
     '</section>', { bodyClass: 'auth' });
@@ -176,11 +179,21 @@ function pageLogin() {
     e.preventDefault();
     var email = this.email.value.trim().toLowerCase(), pw = this.pw.value;
     var u = DB.users.filter(function (x) { return x.email.toLowerCase() === email; })[0];
+    if (u && u.active && !u.pw) { flash('error', 'This account signs in with a personal access key. Use the Access key tab.'); return pageLogin(); }
     if (!u || !u.active || hashPw(pw, u.salt) !== u.pw) { flash('error', 'Incorrect email or password.'); return pageLogin(); }
     u.lastLogin = now(); save();
     sessionStorage.setItem('ashp.uid', u.id);
     go(u.mustChange ? '#/password' : (u.role === 'admin' ? '#/admin' : '#/dashboard'));
   };
+  $$('.tab').forEach(function (t) { t.onclick = function () { $$('.tab').forEach(function (x) { x.classList.toggle('on', x === t); }); $$('[data-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== t.getAttribute('data-tab'); }); }; });
+  $('#kf').onsubmit = function (e) {
+    e.preventDefault(); var r = keyLogin(this.key.value);
+    if (r.err) { flash('error', r.err); return pageLogin(); }
+    sessionStorage.setItem('ashp.uid', r.u.id);
+    flash('success', 'Signed in with your personal access key. Tip: use Save & resume to keep a copy of your progress.');
+    go(r.u.role === 'admin' ? '#/admin' : '#/dashboard');
+  };
+  $('#resumeBtn').onclick = resumeFromLogin;
 }
 function pageSignup() {
   if (!DB.settings.allowSignup) return go('#/login');
@@ -201,13 +214,14 @@ function pageSignup() {
 function pagePassword() {
   var u = me();
   layout('<section class="card narrow"><h1>Change password</h1>' + (u.mustChange ? '<p class="muted">You are using a temporary password. Choose a new one to continue.</p>' : '') +
-    '<form id="f" class="stack"><label>Current password<input type="password" name="cur" required></label><label>New password (8+ characters)<input type="password" name="pw" minlength="8" required></label><label>Confirm new password<input type="password" name="pw2" minlength="8" required></label><button class="btn primary">Save password</button></form></section>');
+    (!u.pw ? '<p class="muted">You sign in with an access key. You can also set a password here so you can sign in with your email and password.</p>' : '') + '<form id="f" class="stack">' + (u.pw ? '<label>Current password<input type="password" name="cur" required></label>' : '') + '<label>New password (8+ characters)<input type="password" name="pw" minlength="8" required></label><label>Confirm new password<input type="password" name="pw2" minlength="8" required></label><button class="btn primary">Save password</button></form></section>');
   $('#f').onsubmit = function (e) {
     e.preventDefault();
-    if (hashPw(this.cur.value, u.salt) !== u.pw) { flash('error', 'Your current password is incorrect.'); return pagePassword(); }
+    var cur = this.cur ? this.cur.value : '';
+    if (u.pw && hashPw(cur, u.salt) !== u.pw) { flash('error', 'Your current password is incorrect.'); return pagePassword(); }
     if (this.pw.value.length < 8) { flash('error', 'The new password must be at least 8 characters.'); return pagePassword(); }
     if (this.pw.value !== this.pw2.value) { flash('error', 'The new passwords do not match.'); return pagePassword(); }
-    if (this.pw.value === this.cur.value) { flash('error', 'Choose a different password.'); return pagePassword(); }
+    if (u.pw && this.pw.value === cur) { flash('error', 'Choose a different password.'); return pagePassword(); }
     u.salt = newSalt(); u.pw = hashPw(this.pw.value, u.salt); u.mustChange = false; save();
     flash('success', 'Password updated.'); go(u.role === 'admin' ? '#/admin' : '#/dashboard');
   };
@@ -272,7 +286,7 @@ function pageSlides(id, start) {
   function render() {
     var p = (DB.progress[u.id] = DB.progress[u.id] || {});
     var rec = p[id] || { last: 0, max: 0, done: false };
-    rec.last = Math.min(i, total - 1); rec.max = Math.max(rec.max, rec.last); if (i >= total - 1) rec.done = true; p[id] = rec; save();
+    rec.last = Math.min(i, total - 1); rec.max = Math.max(rec.max, rec.last); if (i >= total - 1) rec.done = true; p[id] = rec; DB.last = DB.last || {}; DB.last[u.id] = '#/slides/' + id + '/' + i; save();
     document.getElementById('app').innerHTML = '<div class="deck-bar"><a href="#/m/' + id + '" class="btn small">← Back to chapter</a><div class="deck-title">Ch ' + m.ch + ' · ' + esc(modTitle(m)) + '</div><div class="deck-tools"><button class="btn small" id="nb" aria-pressed="' + notesOn + '">Notes</button><button class="btn small" id="fs">Full screen</button></div></div>' +
       '<div class="deck">' + slideHtml(i) + '</div><div class="deck-nav"><button class="btn" id="pv"' + (i === 0 ? ' disabled' : '') + '>‹ Prev</button><div class="bar deck-progress"><i style="width:' + Math.round(Math.min(i + 1, total) / total * 100) + '%"></i></div><span class="muted">' + (i < total ? (i + 1) + ' / ' + total : 'Done') + '</span><button class="btn primary" id="nx"' + (i >= total ? ' disabled' : '') + '>Next ›</button></div>';
     $('#pv').onclick = function () { move(-1); }; $('#nx').onclick = function () { move(1); };
@@ -338,7 +352,11 @@ function pageQuiz(id) {
   layout(html);
   var form = $('#qf');
   function count() { var k = 0; $$('fieldset.question:not(.short)', form).forEach(function (fs) { var ok = $('input:checked', fs) || ($('input[type=text]', fs) && $('input[type=text]', fs).value.trim()); fs.classList.toggle('done', !!ok); if (ok) k++; }); $('#cnt').textContent = k + ' of ' + scored.length + ' answered'; return k; }
-  form.oninput = form.onchange = count; count();
+  var dk = u.id + '|' + id; DB.drafts = DB.drafts || {}; var dr = DB.drafts[dk] || {};
+  Object.keys(dr).forEach(function (qid) { $$('[name="' + qid + '"]', form).forEach(function (el) { if (el.type === 'radio') el.checked = el.value === dr[qid]; else el.value = dr[qid]; }); });
+  var saveDraft = function () { var o = {}; $$('input,textarea', form).forEach(function (el) { if (el.type === 'radio') { if (el.checked) o[el.name] = el.value; } else if (el.value) o[el.name] = el.value; }); DB.drafts[dk] = o; save(); };
+  form.oninput = form.onchange = function () { count(); saveDraft(); }; count();
+  if (Object.keys(dr).length) $('#cnt').insertAdjacentHTML('beforebegin', '<span class="pill in_progress">Resumed your saved answers</span> ');
   form.onsubmit = function (e) {
     e.preventDefault();
     var k = count();
@@ -353,7 +371,7 @@ function pageQuiz(id) {
     });
     var score = total ? Math.round(correct / total * 1000) / 10 : 0, pm = passMark(m);
     var a = { id: nid(), uid: u.id, mid: id, qids: qs.map(function (q) { return q.id; }), answers: answers, correct: correct, total: total, score: score, pm: pm, pass: total > 0 && score >= pm, at: now() };
-    DB.attempts.push(a); delete DB.open[key]; save();
+    DB.attempts.push(a); delete DB.open[key]; delete DB.drafts[key]; save();
     go('#/result/' + a.id);
   };
 }
@@ -481,6 +499,210 @@ function reportPdf(r) {
   doc.save('Progress-Report-' + u.name.replace(/[^A-Za-z0-9]+/g, '-') + '-' + new Date().toISOString().slice(0, 10) + '.pdf');
 }
 
+/* ---------- access keys ---------- */
+var KEY_SECRET = 'AIONESOL|ASHP-Academy|key-signing|2026';
+function b64u(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function unb64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))); }
+function sign(s) { return sha256(KEY_SECRET + '|' + s).slice(0, 16); }
+function makeKey(u, days) {
+  u.keyNonce = newSalt().slice(0, 10);
+  var exp = days ? new Date(Date.now() + days * 864e5).toISOString().slice(0, 10) : '';
+  var body = b64u(JSON.stringify({ n: u.name, e: u.email, r: u.role, d: u.desig || '', p: u.dept || '', m: u.empId || '', k: u.keyNonce, x: exp }));
+  u.key = 'AK1.' + body + '.' + sign(body); u.keyIssued = now(); u.keyExp = exp;
+  return u.key;
+}
+function parseKey(key) {
+  var parts = String(key || '').replace(/\s+/g, '').split('.');
+  if (parts.length !== 3 || parts[0] !== 'AK1' || sign(parts[1]) !== parts[2]) return { err: 'That access key is not valid. Copy it again exactly as the administrator gave it.' };
+  var d; try { d = JSON.parse(unb64u(parts[1])); } catch (e) { return { err: 'That access key is not valid.' }; }
+  if (d.x && new Date(d.x + 'T23:59:59') < new Date()) return { err: 'This access key expired on ' + d.x + '. Ask the administrator for a new one.' };
+  if ((DB.revoked || []).indexOf(d.k) >= 0) return { err: 'This access key has been revoked. Ask the administrator for a new one.' };
+  return { d: d };
+}
+function keyLogin(key) {
+  var r = parseKey(key); if (r.err) return r;
+  var d = r.d, email = d.e.toLowerCase();
+  var u = DB.users.filter(function (x) { return x.email.toLowerCase() === email; })[0];
+  if (u) {
+    if (!u.active) return { err: 'This account is inactive.' };
+    if (u.keyNonce && u.keyNonce !== d.k && u.key) return { err: 'This access key has been replaced by a newer key. Use the latest key from the administrator.' };
+  } else {
+    u = { id: nid(), name: d.n, email: email, role: d.r === 'admin' ? 'admin' : 'staff', desig: d.d, dept: d.p, empId: d.m, salt: newSalt(), pw: null, active: true, mustChange: false, created: now(), lastLogin: null };
+    DB.users.push(u);
+  }
+  u.keyNonce = d.k; u.keyExp = d.x; u.lastLogin = now(); u.viaKey = true; save();
+  return { u: u };
+}
+function keyCard(u) {
+  return '<div class="keybox"><code id="keytext">' + esc(u.key) + '</code><div class="row-actions"><button class="btn small" id="copyKey" type="button">Copy key</button><span class="muted small">Issued ' + fmtDate(u.keyIssued) + (u.keyExp ? ' · valid until ' + esc(u.keyExp) : ' · no expiry') + '</span></div></div>';
+}
+function wireCopy() { var b = $('#copyKey'); if (b) b.onclick = function () { var t = $('#keytext').textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = 'Copied'; }, function () { var r = document.createRange(); r.selectNodeContents($('#keytext')); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Selected: press Ctrl+C'; }); }; }
+
+/* ---------- progress files ---------- */
+function progressPayload(u) {
+  var strip = function (a) { var c = JSON.parse(JSON.stringify(a)); delete c.uid; return c; };
+  var mine = function (k) { return k.split('|')[0] === String(u.id); };
+  var open = {}, drafts = {};
+  Object.keys(DB.open).forEach(function (k) { if (mine(k)) open[k.split('|')[1]] = DB.open[k]; });
+  Object.keys(DB.drafts || {}).forEach(function (k) { if (mine(k)) drafts[k.split('|')[1]] = DB.drafts[k]; });
+  var body = {
+    type: 'ashp-progress', v: 1, app: DB.settings.appName, savedAt: now(),
+    user: { name: u.name, email: u.email, role: u.role, desig: u.desig, dept: u.dept, empId: u.empId, salt: u.salt, pw: u.pw, keyNonce: u.keyNonce || '', key: u.key || '', keyExp: u.keyExp || '' },
+    attempts: DB.attempts.filter(function (a) { return a.uid === u.id; }).map(strip),
+    certs: DB.certs.filter(function (c) { return c.uid === u.id; }).map(function (c) { var x = strip(c); var by = userById(c.by); x.byName = by ? by.name : ''; delete x.by; return x; }),
+    progress: DB.progress[u.id] || {}, open: open, drafts: drafts, last: (DB.last || {})[u.id] || ''
+  };
+  var s = JSON.stringify(body);
+  return JSON.stringify({ data: body, sig: sha256(KEY_SECRET + '|file|' + s) });
+}
+function saveProgressFile(u) {
+  download('ASHP-Progress-' + u.name.replace(/[^A-Za-z0-9]+/g, '-') + '-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.json', progressPayload(u), 'application/json');
+  u.lastSaved = now(); save();
+}
+function readProgressFile(text) {
+  var f; try { f = JSON.parse(text); } catch (e) { return { err: 'This is not a progress file.' }; }
+  if (!f || !f.data || f.data.type !== 'ashp-progress') return { err: 'This is not a progress file from this application.' };
+  if (sha256(KEY_SECRET + '|file|' + JSON.stringify(f.data)) !== f.sig) return { err: 'This progress file has been changed outside the application and cannot be loaded.' };
+  return { d: f.data };
+}
+/* merge a progress file into this browser; returns the local user */
+function mergeProgress(d, opts) {
+  opts = opts || {};
+  var fu = d.user, email = fu.email.toLowerCase();
+  var u = DB.users.filter(function (x) { return x.email.toLowerCase() === email; })[0], created = false;
+  if (!u) {
+    if (opts.noCreate) return { err: 'No account with email ' + fu.email + ' exists here.' };
+    u = { id: nid(), name: fu.name, email: email, role: fu.role === 'admin' && opts.allowAdmin ? 'admin' : 'staff', desig: fu.desig, dept: fu.dept, empId: fu.empId, salt: fu.salt, pw: fu.pw, keyNonce: fu.keyNonce, key: fu.key, keyExp: fu.keyExp, active: true, mustChange: false, created: now(), lastLogin: null };
+    DB.users.push(u); created = true;
+  } else if (!opts.keepPassword && fu.pw && !u.pw) { u.salt = fu.salt; u.pw = fu.pw; }
+  var seen = {}; DB.attempts.forEach(function (a) { if (a.uid === u.id) seen[a.mid + '|' + a.at] = 1; });
+  var added = 0;
+  (d.attempts || []).forEach(function (a) { if (seen[a.mid + '|' + a.at] || !modById(a.mid)) return; var c = JSON.parse(JSON.stringify(a)); c.uid = u.id; c.id = nid(); DB.attempts.push(c); added++; });
+  DB.attempts.sort(function (a, b) { return a.at < b.at ? -1 : 1; });
+  var cseen = {}; DB.certs.forEach(function (c) { if (c.uid === u.id) cseen[c.mid + '|' + c.at] = 1; });
+  (d.certs || []).forEach(function (c) { if (cseen[c.mid + '|' + c.at] || !modById(c.mid)) return; var x = JSON.parse(JSON.stringify(c)); x.uid = u.id; x.id = nid(); var by = DB.users.filter(function (z) { return z.name === c.byName && z.role === 'admin'; })[0]; x.by = by ? by.id : null; DB.certs.push(x); });
+  DB.certs.sort(function (a, b) { return a.at < b.at ? -1 : 1; });
+  var p = (DB.progress[u.id] = DB.progress[u.id] || {});
+  Object.keys(d.progress || {}).forEach(function (mid) { var a = p[mid], b = d.progress[mid]; if (!a) p[mid] = b; else { a.max = Math.max(a.max, b.max); a.done = a.done || b.done; if (opts.resume) a.last = b.last; } });
+  if (opts.resume) {
+    Object.keys(d.open || {}).forEach(function (mid) { DB.open[u.id + '|' + mid] = d.open[mid]; });
+    DB.drafts = DB.drafts || {}; Object.keys(d.drafts || {}).forEach(function (mid) { DB.drafts[u.id + '|' + mid] = d.drafts[mid]; });
+    DB.last = DB.last || {}; if (d.last) DB.last[u.id] = d.last;
+  }
+  u.lastSync = now(); save();
+  return { u: u, added: added, created: created };
+}
+function filePicker(multiple, cb) {
+  var i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.multiple = !!multiple;
+  i.onchange = function () { var files = Array.prototype.slice.call(i.files), out = []; if (!files.length) return; files.forEach(function (f) { var r = new FileReader(); r.onload = function () { out.push({ name: f.name, text: r.result }); if (out.length === files.length) cb(out); }; r.readAsText(f); }); };
+  document.body.appendChild(i); i.click(); setTimeout(function () { i.remove(); }, 60000);
+}
+
+function pageSave() {
+  var u = me();
+  var html = '<h1>Save &amp; resume</h1><div class="two-col"><section class="card"><h2>Save my progress</h2><p>Download a progress file with all your quiz attempts, slide positions, unfinished quiz answers and checklist sign-offs. Keep it safe (for example on your phone, a USB drive or email it to yourself).</p><p><button class="btn primary" id="saveP">Save progress file</button></p><p class="muted small">Last saved: ' + fmtDate(u.lastSaved) + '</p>' +
+    '<h2>Progress report</h2><p>Download your progress report as a PDF at any time.</p><p class="row-actions"><button class="btn" id="pdfNow">Download progress report (PDF)</button><a class="btn" href="#/report">View report</a></p></section>' +
+    '<section class="card"><h2>Load a saved progress file</h2><p>Bring back your earlier work, including on a different computer or browser. Results already here are kept, and you continue from the point where the file was saved.</p><p><button class="btn accent" id="loadP">Load progress file</button></p>' +
+    '<p class="muted small">Your administrator can also load your progress file to update the department report.</p></section></div>';
+  layout(html);
+  $('#pdfNow').onclick = function () { reportPdf(reportFor(u)); };
+  $('#saveP').onclick = function () { saveProgressFile(u); flash('success', 'Progress file saved to your downloads.'); pageSave(); };
+  $('#loadP').onclick = function () {
+    filePicker(false, function (files) {
+      var r = readProgressFile(files[0].text); if (r.err) { flash('error', r.err); return pageSave(); }
+      if (r.d.user.email.toLowerCase() !== u.email.toLowerCase()) { flash('error', 'That progress file belongs to ' + r.d.user.name + ', not to you.'); return pageSave(); }
+      var m = mergeProgress(r.d, { resume: true, keepPassword: true });
+      flash('success', 'Progress restored (' + m.added + ' attempt(s) added). Continuing from where you left off.');
+      go(r.d.last || '#/dashboard');
+    });
+  };
+}
+function resumeFromLogin() {
+  filePicker(false, function (files) {
+    var r = readProgressFile(files[0].text); if (r.err) { flash('error', r.err); return pageLogin(); }
+    var d = r.d, email = d.user.email.toLowerCase();
+    var existing = DB.users.filter(function (x) { return x.email.toLowerCase() === email; })[0];
+    if (existing && !existing.active) { flash('error', 'This account is inactive.'); return pageLogin(); }
+    if (d.user.role === 'admin' && !existing) { flash('error', 'Admin accounts cannot be restored from a progress file.'); return pageLogin(); }
+    var pw = prompt('Progress file for ' + d.user.name + '.\nEnter your password, or your access key, to continue:');
+    if (pw == null) return;
+    pw = pw.trim();
+    var okPw = (existing && existing.pw && hashPw(pw, existing.salt) === existing.pw) || (d.user.pw && hashPw(pw, d.user.salt) === d.user.pw);
+    var okKey = false; if (!okPw && pw.indexOf('AK1.') === 0) { var k = parseKey(pw); okKey = !k.err && k.d.e.toLowerCase() === email; }
+    if (!okPw && !okKey) { flash('error', 'The password or access key does not match this progress file.'); return pageLogin(); }
+    var m = mergeProgress(d, { resume: true, keepPassword: !!existing });
+    m.u.lastLogin = now(); save(); sessionStorage.setItem('ashp.uid', m.u.id);
+    flash('success', 'Welcome back, ' + m.u.name.split(' ')[0] + '. Your progress has been restored and you are continuing from where you left off.');
+    go(d.last || '#/dashboard');
+  });
+}
+
+/* ---------- read-only chapter PDF library ---------- */
+var PDFS = window.ASHP_PDFS || [];
+function pageLibrary() {
+  var secs = [], html = '<h1>Complete chapters</h1><p class="muted">The full chapter pages from the ASHP reference, for reading inside the application only. Downloading, printing and copying are turned off.</p>';
+  PDFS.forEach(function (p, i) { var s = secs.filter(function (z) { return z.name === p.sec; })[0]; if (!s) { s = { name: p.sec, list: [] }; secs.push(s); } s.list.push([p, i]); });
+  secs.forEach(function (s) {
+    html += '<h2 class="section-title">' + esc(s.name) + '</h2><div class="grid">' + s.list.map(function (x) { var p = x[0]; return '<a class="module-card" href="#/read/' + x[1] + '"><div class="mc-top"><span class="chap">' + (p.ch > 0 && p.ch < 99 ? 'Chapter ' + p.ch : esc(p.sec)) + '</span><span class="pill not_started">PDF · ' + p.pages + ' page' + (p.pages > 1 ? 's' : '') + '</span></div><h3>' + esc(p.title) + '</h3><div class="mc-meta"><span>Book pages ' + esc(p.pp) + '</span><span>Read only</span></div></a>'; }).join('') + '</div>';
+  });
+  layout(html);
+}
+var pdfLibReady = false;
+function pdfLib() {
+  if (!pdfLibReady) {
+    var src = document.getElementById('pdfworker').textContent;
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+    pdfLibReady = true;
+  }
+  return window.pdfjsLib;
+}
+function pageRead(idx) {
+  var p = PDFS[+idx]; if (!p) return notFound();
+  var u = me(), scale = +(sessionStorage.getItem('ashp.zoom') || 1.3);
+  layout('<div class="reader-bar"><a class="btn small" href="#/library">← All chapters</a><div class="deck-title">' + (p.ch > 0 && p.ch < 99 ? 'Chapter ' + p.ch + ' · ' : '') + esc(p.title) + '</div><div class="deck-tools"><button class="btn small" id="zo">−</button><span id="zl" class="muted small">' + Math.round(scale * 100) + '%</span><button class="btn small" id="zi">+</button></div></div><div id="reader" class="reader" oncontextmenu="return false"><p class="muted" id="rl">Loading…</p></div>', { bodyClass: 'reading' });
+  var box = $('#reader'), wm = (u.name + ' · ' + u.email + ' · ' + new Date().toLocaleDateString('en-GB')).toUpperCase();
+  var bin = atob(p.b), bytes = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  var lib = pdfLib(), task = lib.getDocument({ data: bytes, isEvalSupported: false });
+  var cur = location.hash;
+  task.promise.then(function (doc) {
+    if (location.hash !== cur) return;
+    $('#rl').remove();
+    var obs = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !e.target.dataset.done) { e.target.dataset.done = 1; draw(e.target); } }); }, { rootMargin: '600px' });
+    function build() {
+      box.innerHTML = '';
+      for (var n = 1; n <= doc.numPages; n++) { var d = document.createElement('div'); d.className = 'pdf-page'; d.dataset.n = n; d.style.width = (612 * scale) + 'px'; d.style.height = (792 * scale) + 'px'; box.appendChild(d); obs.observe(d); }
+    }
+    function draw(el) {
+      doc.getPage(+el.dataset.n).then(function (pg) {
+        var vp = pg.getViewport({ scale: scale }), dpr = Math.min(window.devicePixelRatio || 1, 2), c = document.createElement('canvas');
+        c.width = vp.width * dpr; c.height = vp.height * dpr; c.style.width = vp.width + 'px'; c.style.height = vp.height + 'px';
+        el.style.width = vp.width + 'px'; el.style.height = vp.height + 'px';
+        var ctx = c.getContext('2d'); ctx.scale(dpr, dpr);
+        pg.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
+          ctx.save(); ctx.globalAlpha = 0.09; ctx.fillStyle = '#113c63'; ctx.font = 'bold ' + Math.round(14 * scale) + 'px sans-serif'; ctx.translate(vp.width / 2, vp.height / 2); ctx.rotate(-Math.PI / 5); ctx.textAlign = 'center';
+          for (var y = -vp.height; y < vp.height; y += 120 * scale) ctx.fillText(wm, 0, y);
+          ctx.restore();
+          ctx.globalAlpha = 0.6; ctx.fillStyle = '#113c63'; ctx.font = Math.round(8 * scale) + 'px sans-serif'; ctx.fillText(BRAND + ' · read-only copy for ' + u.name, 10, vp.height - 8);
+          var lab = document.createElement('span'); lab.className = 'pg-no'; lab.textContent = el.dataset.n + ' / ' + doc.numPages;
+          el.innerHTML = ''; el.appendChild(c); el.appendChild(lab);
+        });
+      });
+    }
+    build();
+    var zoom = function (f) { scale = Math.min(3, Math.max(0.6, Math.round(scale * f * 10) / 10)); sessionStorage.setItem('ashp.zoom', scale); $('#zl').textContent = Math.round(scale * 100) + '%'; build(); };
+    $('#zi').onclick = function () { zoom(1.15); }; $('#zo').onclick = function () { zoom(1 / 1.15); };
+  }, function (e) { box.innerHTML = '<p class="flash error">This file could not be opened: ' + esc(e.message) + '</p>'; });
+}
+/* discourage saving/printing/copying while reading */
+document.addEventListener('keydown', function (e) {
+  if (document.body.className.indexOf('reading') < 0) return;
+  var k = (e.key || '').toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && ['s', 'p', 'c', 'a', 'u'].indexOf(k) >= 0) { e.preventDefault(); e.stopPropagation(); }
+  if (k === 'printscreen') { e.preventDefault(); }
+}, true);
+document.addEventListener('contextmenu', function (e) { if (document.body.className.indexOf('reading') >= 0) e.preventDefault(); });
+document.addEventListener('dragstart', function (e) { if (document.body.className.indexOf('reading') >= 0) e.preventDefault(); });
+
 /* ---------- admin pages ---------- */
 function staffList() { return DB.users.filter(function (u) { return u.role === 'staff' && u.active; }); }
 
@@ -513,19 +735,39 @@ function pageUsers() {
   var q = (sessionStorage.getItem('ashp.userq') || '').toLowerCase();
   var list = DB.users.filter(function (u) { return !q || [u.name, u.email, u.empId, u.desig, u.dept].join(' ').toLowerCase().indexOf(q) >= 0; });
   var html = '<h1>Users</h1><form id="sf" class="searchbar"><input type="search" name="q" value="' + esc(q) + '" placeholder="Search name, email, employee ID, designation"><button class="btn">Search</button></form>' +
-    '<table class="table"><thead><tr><th>Name</th><th>Email</th><th>Employee ID</th><th>Designation</th><th>Access</th><th>Chapters passed</th><th>Attempts</th><th>Last login</th><th>Status</th></tr></thead><tbody>' +
-    list.map(function (u) { var at = DB.attempts.filter(function (a) { return a.uid === u.id; }), pm = {}; at.forEach(function (a) { if (a.pass) pm[a.mid] = 1; }); return '<tr class="' + (u.active ? '' : 'inactive') + '"><td><a href="#/admin/user/' + u.id + '">' + esc(u.name) + '</a></td><td>' + esc(u.email) + '</td><td>' + esc(u.empId || '') + '</td><td>' + esc(u.desig || '') + '</td><td>' + (u.role === 'admin' ? 'Admin' : 'Subscriber') + '</td><td>' + Object.keys(pm).length + '</td><td>' + at.length + '</td><td>' + fmtDate(u.lastLogin) + '</td><td>' + (u.active ? 'Active' : 'Inactive') + '</td></tr>'; }).join('') + '</tbody></table>' +
-    '<div class="two-col"><section class="card" id="add"><h2>Add a user</h2><form id="af" class="stack">' + userForm() + '<label>Temporary password (8+ characters)<input name="pw" minlength="8" required></label><button class="btn primary">Create user</button></form></section>' +
+    '<table class="table"><thead><tr><th>Name</th><th>Email</th><th>Employee ID</th><th>Designation</th><th>Access</th><th>Chapters passed</th><th>Attempts</th><th>Sign-in</th><th>Last login</th><th>Status</th></tr></thead><tbody>' +
+    list.map(function (u) { var at = DB.attempts.filter(function (a) { return a.uid === u.id; }), pm = {}; at.forEach(function (a) { if (a.pass) pm[a.mid] = 1; }); return '<tr class="' + (u.active ? '' : 'inactive') + '"><td><a href="#/admin/user/' + u.id + '">' + esc(u.name) + '</a></td><td>' + esc(u.email) + '</td><td>' + esc(u.empId || '') + '</td><td>' + esc(u.desig || '') + '</td><td>' + (u.role === 'admin' ? 'Admin' : 'Subscriber') + '</td><td>' + Object.keys(pm).length + '</td><td>' + at.length + '</td><td>' + (u.key ? 'Key' + (u.pw ? ' + password' : '') : 'Password') + '</td><td>' + fmtDate(u.lastLogin) + '</td><td>' + (u.active ? 'Active' : 'Inactive') + '</td></tr>'; }).join('') + '</tbody></table>' +
+    '<section class="card"><h2>Access keys and progress files</h2><p class="row-actions"><button class="btn" id="genAll">Generate keys for everyone without one</button><button class="btn" id="keysCsv">Download all access keys (CSV)</button><button class="btn accent" id="impP">Import subscriber progress files</button></p><p class="muted small">Subscribers send you their saved progress files; importing them adds their attempts to your reports here.</p></section>' +
+    '<div class="two-col"><section class="card" id="add"><h2>Add a user</h2><form id="af" class="stack">' + userForm() + '<label>Sign-in method<select name="method"><option value="key">Personal access key (generated now)</option><option value="pw">Temporary password</option><option value="both">Both: access key and temporary password</option></select></label><label>Temporary password <span class="muted small">(only for password sign-in, 8+ characters)</span><input name="pw" minlength="8"></label><label>Key valid for (days, 0 = no expiry)<input type="number" name="days" min="0" max="3650" value="0"></label><button class="btn primary">Create user</button></form></section>' +
     '<section class="card"><h2>Bulk import subscribers</h2><p class="muted small">One person per line: <code>name,email,employee_id,designation,department</code>. Everyone gets the same temporary password and must change it at first sign-in.</p><form id="bf" class="stack"><textarea name="csv" rows="7" placeholder="Ayesha Khan,ayesha.khan@example.org,PH-102,Pharmacist,Inpatient"></textarea><label>Temporary password<input name="pw" minlength="8" required></label><button class="btn">Import</button></form></section></div>';
   layout(html);
   $('#sf').onsubmit = function (e) { e.preventDefault(); sessionStorage.setItem('ashp.userq', this.q.value.trim()); pageUsers(); };
+  $('#genAll').onclick = function () { var n = 0; DB.users.forEach(function (x) { if (x.role === 'staff' && x.active && !x.key) { makeKey(x, 0); n++; } }); save(); flash('success', 'Generated ' + n + ' new access key(s).'); pageUsers(); };
+  $('#keysCsv').onclick = function () {
+    var e = function (v) { var t = v == null ? '' : String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+    var rows = [['Name', 'Email', 'Employee ID', 'Designation', 'Access', 'Access key', 'Valid until'].join(',')];
+    DB.users.filter(function (x) { return x.key && x.active; }).forEach(function (x) { rows.push([x.name, x.email, x.empId, x.desig, x.role === 'admin' ? 'Admin' : 'Subscriber', x.key, x.keyExp || 'No expiry'].map(e).join(',')); });
+    download('access-keys-' + new Date().toISOString().slice(0, 10) + '.csv', '\ufeff' + rows.join('\r\n'), 'text/csv');
+  };
+  $('#impP').onclick = function () {
+    filePicker(true, function (files) {
+      var ok = [], bad = [];
+      files.forEach(function (f) { var r = readProgressFile(f.text); if (r.err) { bad.push(f.name + ': ' + r.err); return; } var m = mergeProgress(r.d, { keepPassword: true }); if (m.err) bad.push(f.name + ': ' + m.err); else ok.push(m.u.name + ' (+' + m.added + ' attempts' + (m.created ? ', new user' : '') + ')'); });
+      flash(bad.length && !ok.length ? 'error' : 'success', (ok.length ? 'Imported: ' + ok.join('; ') + '. ' : '') + (bad.length ? 'Not imported: ' + bad.join('; ') : ''));
+      pageUsers();
+    });
+  };
   $('#af').onsubmit = function (e) {
     e.preventDefault(); var d = readUser(this);
     if (!d.name || !emailOk(d.email)) { flash('error', 'Name and a valid email are required.'); return pageUsers(); }
     if (DB.users.some(function (x) { return x.email.toLowerCase() === d.email; })) { flash('error', 'A user with that email already exists.'); return pageUsers(); }
-    if (this.pw.value.length < 8) { flash('error', 'Temporary password must be at least 8 characters.'); return pageUsers(); }
-    d.id = nid(); d.salt = newSalt(); d.pw = hashPw(this.pw.value, d.salt); d.active = true; d.mustChange = true; d.created = now(); d.lastLogin = null;
-    DB.users.push(d); save(); flash('success', 'Created ' + d.name + '. They must change the temporary password at first sign-in.'); pageUsers();
+    var method = this.method.value, usePw = method !== 'key', useKey = method !== 'pw';
+    if (usePw && this.pw.value.length < 8) { flash('error', 'Temporary password must be at least 8 characters.'); return pageUsers(); }
+    d.id = nid(); d.salt = newSalt(); d.pw = usePw ? hashPw(this.pw.value, d.salt) : null; d.active = true; d.mustChange = usePw && !useKey; d.created = now(); d.lastLogin = null;
+    if (useKey) makeKey(d, +this.days.value || 0);
+    DB.users.push(d); save();
+    flash('success', 'Created ' + d.name + '.' + (useKey ? ' Their personal access key is shown below: copy it and send it to them.' : ' They must change the temporary password at first sign-in.'));
+    if (useKey) go('#/admin/user/' + d.id); else pageUsers();
   };
   $('#bf').onsubmit = function (e) {
     e.preventDefault(); var pw = this.pw.value; if (pw.length < 8) { flash('error', 'Temporary password must be at least 8 characters.'); return pageUsers(); }
@@ -547,6 +789,9 @@ function pageUser(uid) {
   var admin = me(), s = summary(u.id), at = DB.attempts.filter(function (a) { return a.uid === u.id; }).slice().reverse();
   var html = '<p class="crumbs"><a href="#/admin/users">Users</a> › ' + esc(u.name) + '</p><h1>' + esc(u.name) + (u.active ? '' : ' <span class="pill failed">Inactive</span>') + '</h1><p class="muted">' + esc([u.desig, u.dept, u.empId, u.email].filter(Boolean).join(' · ')) + ' · last login ' + fmtDate(u.lastLogin) + ' · <a href="#/admin/report/' + u.id + '">Progress report (PDF)</a></p>' +
     statsHtml([[pct(s.overall), 'Overall score'], [s.passed + '/' + s.quizCount, 'Chapters passed'], [s.completion + '%', 'Completion', s.completion], [at.length, 'Attempts']]) +
+    '<section class="card" id="access"><h2>Personal access key</h2>' + (u.key ? keyCard(u) : '<p class="muted">No access key yet.</p>') +
+    '<form id="kg" class="row-actions"><label class="small">Valid for (days, 0 = no expiry) <input class="tiny" type="number" name="days" min="0" max="3650" value="0"></label><button class="btn primary">' + (u.key ? 'Generate new key (old key stops working)' : 'Generate access key') + '</button>' + (u.key ? '<button class="btn danger" type="button" id="revoke">Revoke key</button>' : '') + '</form>' +
+    '<h2>Progress file</h2><p class="muted small">Download this person\'s progress file (includes your checklist sign-offs) to send to them, or import the file they saved.</p><p class="row-actions"><button class="btn" id="dlP" type="button">Download progress file</button><button class="btn" id="ulP" type="button">Import their progress file</button><a class="btn" href="#/admin/report/' + u.id + '">Progress report (PDF)</a></p></section>' +
     '<section class="card"><h2>Progress by chapter</h2><table class="table compact"><thead><tr><th>Ch</th><th>Chapter</th><th>Read</th><th>Best</th><th>Attempts</th><th>Status</th><th>Checklist</th><th></th></tr></thead><tbody>' +
     s.mods.map(function (x) { return '<tr><td>' + x.m.ch + '</td><td>' + esc(modTitle(x.m)) + '</td><td>' + (x.m.slides.length ? x.readPct + '%' : '—') + '</td><td>' + pct(x.best) + '</td><td>' + x.attempts + '</td><td><span class="pill ' + x.status + '">' + STATUS[x.status] + '</span></td><td>' + (x.cert ? '<span class="pill ' + (x.cert.result === 'competent' ? 'passed' : 'failed') + '">' + (x.cert.result === 'competent' ? 'Competent' : 'Not yet') + '</span>' : '—') + '</td><td class="nowrap">' + (x.m.chk.length ? '<a href="#/admin/certify/' + u.id + '/' + x.m.id + '">Certify</a>' : '') + (x.attempts ? ' <button class="link danger" data-reset="' + x.m.id + '">Reset attempts</button>' : '') + '</td></tr>'; }).join('') + '</tbody></table></section>' +
     '<section class="card"><h2>Attempt history</h2>' + attemptsTable(at, true) + '</section>' +
@@ -562,6 +807,11 @@ function pageUser(uid) {
     if (u.id === admin.id && (d.role !== 'admin' || !active)) { flash('error', 'You cannot remove your own admin access or deactivate yourself.'); return pageUser(uid); }
     Object.assign(u, d, { active: active }); save(); flash('success', 'User updated.'); pageUser(uid);
   };
+  wireCopy();
+  $('#kg').onsubmit = function (e) { e.preventDefault(); if (u.key) { DB.revoked = DB.revoked || []; DB.revoked.push(u.keyNonce); } makeKey(u, +this.days.value || 0); save(); flash('success', 'New access key generated. Send it to ' + u.name + '.'); pageUser(uid); };
+  var rv = $('#revoke'); if (rv) rv.onclick = function () { if (!confirm('Revoke this access key?')) return; DB.revoked = DB.revoked || []; DB.revoked.push(u.keyNonce); u.key = null; u.keyNonce = null; u.keyExp = null; save(); flash('success', 'Access key revoked.' + (u.pw ? '' : ' This user has no password now, so generate a new key or set a password.')); pageUser(uid); };
+  $('#dlP').onclick = function () { download('ASHP-Progress-' + u.name.replace(/[^A-Za-z0-9]+/g, '-') + '.json', progressPayload(u), 'application/json'); };
+  $('#ulP').onclick = function () { filePicker(false, function (files) { var r = readProgressFile(files[0].text); if (r.err) { flash('error', r.err); return pageUser(uid); } if (r.d.user.email.toLowerCase() !== u.email.toLowerCase()) { flash('error', 'That file belongs to ' + r.d.user.email + '.'); return pageUser(uid); } var m = mergeProgress(r.d, { keepPassword: true }); flash('success', 'Imported ' + m.added + ' new attempt(s).'); pageUser(uid); }); };
   $('#pf').onsubmit = function (e) { e.preventDefault(); if (this.pw.value.length < 8) { flash('error', 'At least 8 characters.'); return pageUser(uid); } u.salt = newSalt(); u.pw = hashPw(this.pw.value, u.salt); u.mustChange = true; save(); flash('success', 'Temporary password set.'); pageUser(uid); };
   var del = $('#del'); if (del) del.onclick = function () { if (!confirm('Delete ' + u.name + ' and all their results?')) return; DB.users = DB.users.filter(function (x) { return x.id !== u.id; }); DB.attempts = DB.attempts.filter(function (a) { return a.uid !== u.id; }); DB.certs = DB.certs.filter(function (c) { return c.uid !== u.id; }); delete DB.progress[u.id]; save(); flash('success', 'User deleted.'); go('#/admin/users'); };
 }
@@ -675,6 +925,7 @@ function route() {
   if (!u) return pageLogin();
   if (u.mustChange && p[0] !== 'password') return go('#/password');
   if (!p.length || p[0] === 'login') return go(u.role === 'admin' ? '#/admin' : '#/dashboard');
+  if (['m', 'slides', 'quiz', 'read', 'library', 'dashboard'].indexOf(p[0]) >= 0) { DB.last = DB.last || {}; DB.last[u.id] = '#/' + p.join('/'); save(); }
   switch (p[0]) {
     case 'password': return pagePassword();
     case 'dashboard': return pageDashboard();
@@ -684,6 +935,9 @@ function route() {
     case 'result': return pageResult(p[1]);
     case 'history': return pageHistory();
     case 'about': return pageAbout();
+    case 'library': return pageLibrary();
+    case 'read': return pageRead(p[1]);
+    case 'save': return pageSave();
     case 'report': return pageReport();
     case 'admin':
       if (u.role !== 'admin') return denied();
